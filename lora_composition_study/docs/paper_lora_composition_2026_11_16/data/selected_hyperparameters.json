@@ -1,0 +1,92 @@
+{
+  "lorahub": {
+    "force": 1.0,
+    "friction": 0.0,
+    "restitution": 0.0,
+    "objective_details": {
+      "raw_weights": {
+        "force": 0.5,
+        "friction": 0.0,
+        "restitution": 0.0
+      },
+      "normalized_weights": {
+        "force": 1.0,
+        "friction": 0.0,
+        "restitution": 0.0
+      },
+      "validation_loss": 0.2597955379945536,
+      "objective": 0.26979553799455364
+    }
+  },
+  "ties": {
+    "density": 0.5,
+    "validation_loss": 0.3245046328132351,
+    "path": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/ties/candidate_density_0.5"
+  },
+  "dare_ties": {
+    "density": 0.5,
+    "validation_loss": 0.28638183310007054,
+    "path": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/dare_ties/candidate_density_0.5"
+  },
+  "ziplora": {
+    "force_mask": 0.75,
+    "friction_mask": 0.25,
+    "validation_loss": 0.4055907162837684,
+    "path": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/ziplora/pair_force_friction_mask_0.75"
+  },
+  "ziplora_plus_restitution": {
+    "raw_weights": {
+      "ziplora_force_friction": 1.0,
+      "restitution": 0.5
+    },
+    "normalized_weights": {
+      "ziplora_force_friction": 0.8944271909999159,
+      "restitution": 0.4472135954999579
+    },
+    "validation_loss": 0.3449955745600164
+  },
+  "router": {
+    "temperature": 0.5,
+    "validation_loss": 0.32039419484014314
+  },
+  "cat_soup": {
+    "force": 1.0,
+    "friction": 0.0,
+    "restitution": 0.0,
+    "objective_details": {
+      "raw_weights": {
+        "force": 0.5,
+        "friction": 0.0,
+        "restitution": 0.0
+      },
+      "normalized_weights": {
+        "force": 1.0,
+        "friction": 0.0,
+        "restitution": 0.0
+      },
+      "validation_loss": 0.25979636143893003,
+      "objective": 0.26979636143893004
+    }
+  },
+  "knots_ties": {
+    "grid_summary": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_ties_grid/basis_16_density_0.25/method_summary.json",
+    "fused_adapter": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_ties_grid/basis_16_density_0.25/fused_adapter",
+    "basis_rank": 16,
+    "density": 0.25,
+    "validation_loss": 0.45669221552088857
+  },
+  "knots_dare_ties": {
+    "grid_summary": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_dare_ties_grid/basis_32_density_0.5/method_summary.json",
+    "fused_adapter": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_dare_ties_grid/basis_32_density_0.5/fused_adapter",
+    "basis_rank": 32,
+    "density": 0.5,
+    "validation_loss": 0.3527027435290317
+  },
+  "osrm_knots_ties": {
+    "grid_summary": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/osrm_knots_ties_grid/basis_16_density_0.25/method_summary.json",
+    "fused_adapter": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/osrm_knots_ties_grid/basis_16_density_0.25/fused_adapter",
+    "basis_rank": 16,
+    "density": 0.25,
+    "validation_loss": 0.4360746199575563
+  }
+}

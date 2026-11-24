@@ -1,0 +1,478 @@
+{
+  "force_expert": {
+    "direction": {
+      "matched_units": 220,
+      "mean": -0.027969891026838393,
+      "lower": -0.1034934601366187,
+      "upper": 0.042311476459181756,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 104,
+      "mean": -0.026326544860792923,
+      "lower": -0.09629944538265828,
+      "upper": 0.041005754942688516,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 104,
+      "mean": 0.03833645804753935,
+      "lower": -0.05184602599838105,
+      "upper": 0.1216904761868144,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 98,
+      "mean": -0.05691866731115903,
+      "lower": -0.12464319319296344,
+      "upper": -0.0007312867164089512,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "friction_expert": {
+    "direction": {
+      "matched_units": 226,
+      "mean": -0.04042174877881449,
+      "lower": -0.08829560558573017,
+      "upper": 0.016455781724826313,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 106,
+      "mean": 0.005222625213999888,
+      "lower": -0.08629159379083322,
+      "upper": 0.09961000544825097,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 105,
+      "mean": 0.020872953295892973,
+      "lower": -0.0361251987372734,
+      "upper": 0.07186403637967011,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 105,
+      "mean": -0.006350127079355876,
+      "lower": -0.03832703666116804,
+      "upper": 0.020076061223659566,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "restitution_expert": {
+    "direction": {
+      "matched_units": 232,
+      "mean": 0.003007815761865888,
+      "lower": -0.03493894177197342,
+      "upper": 0.04491263080775051,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 110,
+      "mean": -0.041899617610354406,
+      "lower": -0.09915401537966723,
+      "upper": 0.02882483217077673,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 110,
+      "mean": 0.05671776436331555,
+      "lower": 0.0020296343567441626,
+      "upper": 0.1202242184645961,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 111,
+      "mean": -0.0004158694571422271,
+      "lower": -0.049443329491457355,
+      "upper": 0.041298018882804814,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "task_arithmetic": {
+    "direction": {
+      "matched_units": 150,
+      "mean": 0.0297469991792959,
+      "lower": -0.026016438356299257,
+      "upper": 0.0800337897523711,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 59,
+      "mean": -0.02067187989747093,
+      "lower": -0.0882891608243412,
+      "upper": 0.05454438532589645,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 57,
+      "mean": 0.017770788457973665,
+      "lower": -0.058420565891706897,
+      "upper": 0.12473971330230198,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 52,
+      "mean": 0.07033267654360523,
+      "lower": -0.015495969853332146,
+      "upper": 0.14320967375863825,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "lorahub": {
+    "direction": {
+      "matched_units": 220,
+      "mean": -0.030243443655962977,
+      "lower": -0.10399258870320358,
+      "upper": 0.04012031401715101,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 104,
+      "mean": -0.02536644160102334,
+      "lower": -0.0947501659274787,
+      "upper": 0.041274432033985474,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 104,
+      "mean": 0.0411702871872215,
+      "lower": -0.046892114658547916,
+      "upper": 0.12330718445157755,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 98,
+      "mean": -0.05789048459286775,
+      "lower": -0.12517003792599823,
+      "upper": -0.00226258997863497,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "ties": {
+    "direction": {
+      "matched_units": 225,
+      "mean": -0.0004729897104336262,
+      "lower": -0.061580526645037305,
+      "upper": 0.05959976143597709,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 106,
+      "mean": 0.017803211123208196,
+      "lower": -0.062322044858305614,
+      "upper": 0.10501528902334306,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 106,
+      "mean": 0.0645340994256711,
+      "lower": 0.005227505767670688,
+      "upper": 0.1333067621392122,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 100,
+      "mean": 0.024281208885526154,
+      "lower": -0.01075677170987372,
+      "upper": 0.05206816792305736,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "dare_ties": {
+    "direction": {
+      "matched_units": 204,
+      "mean": 0.016176567332453443,
+      "lower": -0.03751901328769809,
+      "upper": 0.07396856071745572,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 93,
+      "mean": -0.05656000095063323,
+      "lower": -0.13577259029984692,
+      "upper": 0.004380149549630822,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 91,
+      "mean": 0.07142327702478944,
+      "lower": 0.008226352298252108,
+      "upper": 0.1297676079161169,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 95,
+      "mean": -0.014884325977449504,
+      "lower": -0.048996936840269914,
+      "upper": 0.017708829071074933,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "ziplora_force_friction": {
+    "direction": {
+      "matched_units": 226,
+      "mean": 0.03515689883305497,
+      "lower": -0.017865534531735203,
+      "upper": 0.07770278781869384,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 108,
+      "mean": 0.0076047691348071,
+      "lower": -0.09479024858794141,
+      "upper": 0.11583284045892295,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 107,
+      "mean": 0.016889782032627365,
+      "lower": -0.012132380604736636,
+      "upper": 0.0560819750465149,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 102,
+      "mean": 0.0002349009128140028,
+      "lower": -0.05328041603488315,
+      "upper": 0.055615054162696444,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "ziplora_plus_restitution": {
+    "direction": {
+      "matched_units": 224,
+      "mean": -0.007175955683539306,
+      "lower": -0.06976056584431703,
+      "upper": 0.055939563981816334,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 107,
+      "mean": -0.04049897361550903,
+      "lower": -0.1316117310563049,
+      "upper": 0.04772869042394851,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 106,
+      "mean": 0.029785151531663005,
+      "lower": -0.042241322732956804,
+      "upper": 0.10397972183648176,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 107,
+      "mean": 0.016669667024535706,
+      "lower": -0.029427015786707502,
+      "upper": 0.05563728307311824,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "router": {
+    "direction": {
+      "matched_units": 166,
+      "mean": -0.059300684975287524,
+      "lower": -0.13473330886978443,
+      "upper": 0.011825607943172773,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 65,
+      "mean": 0.018752234030823853,
+      "lower": -0.10274045720218031,
+      "upper": 0.18053635284208622,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 66,
+      "mean": -0.0561693170129788,
+      "lower": -0.14622459978799926,
+      "upper": 0.06721915370164817,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 66,
+      "mean": -0.015347098303135567,
+      "lower": -0.06832223553048429,
+      "upper": 0.04027471745955714,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "cat_soup": {
+    "direction": {
+      "matched_units": 220,
+      "mean": -0.030465053287613737,
+      "lower": -0.1040691195005689,
+      "upper": 0.03990925722510266,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 104,
+      "mean": -0.027302376026319138,
+      "lower": -0.09814599599246206,
+      "upper": 0.040536366770952625,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 104,
+      "mean": 0.04135903217196674,
+      "lower": -0.04651462468905744,
+      "upper": 0.12330718445157755,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 98,
+      "mean": -0.05516939621217969,
+      "lower": -0.12424519536186159,
+      "upper": 0.0017662305667963145,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "knots_ties": {
+    "direction": {
+      "matched_units": 231,
+      "mean": -0.030770573458364394,
+      "lower": -0.09071477648878369,
+      "upper": 0.035564310116195375,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 108,
+      "mean": -0.024782152069918753,
+      "lower": -0.11782424893228646,
+      "upper": 0.06621724160271694,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 108,
+      "mean": 0.03370261208524788,
+      "lower": -0.030744326098100835,
+      "upper": 0.0992266380467326,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 107,
+      "mean": -0.02790956496204214,
+      "lower": -0.06709497541597859,
+      "upper": 0.018157891384177716,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "knots_dare_ties": {
+    "direction": {
+      "matched_units": 216,
+      "mean": -0.015659398827178525,
+      "lower": -0.06143258359220378,
+      "upper": 0.018824764879236375,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 99,
+      "mean": 0.01561920418320885,
+      "lower": -0.056450078611103585,
+      "upper": 0.08806519693550283,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 99,
+      "mean": 0.016120291165346582,
+      "lower": -0.09120322153721243,
+      "upper": 0.13210759966822855,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 97,
+      "mean": 0.05242627106494688,
+      "lower": 0.023008230653823396,
+      "upper": 0.08603490776876951,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  },
+  "osrm_knots_ties": {
+    "direction": {
+      "matched_units": 230,
+      "mean": 0.006826131498673021,
+      "lower": -0.06257300882520518,
+      "upper": 0.06649939023655307,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "force": {
+      "matched_units": 109,
+      "mean": -0.0363622960166792,
+      "lower": -0.16489186883332274,
+      "upper": 0.08870404985492278,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "friction": {
+      "matched_units": 109,
+      "mean": 0.07374735741536904,
+      "lower": 0.012009475042910596,
+      "upper": 0.1362250537430204,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    },
+    "restitution": {
+      "matched_units": 105,
+      "mean": -0.031104244173878148,
+      "lower": -0.08404014634566229,
+      "upper": 0.01289280472505995,
+      "bootstrap_replicates": 10000,
+      "cluster": "shared seed"
+    }
+  }
+}

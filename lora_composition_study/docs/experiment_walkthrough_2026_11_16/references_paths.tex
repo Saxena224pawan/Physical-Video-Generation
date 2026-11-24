@@ -1,0 +1,103 @@
+\pagetitle{Where the experiments are stored}{References 1--6. All paths were checked on 16 November 2026.}
+\phantomsection\label{ref:R01}
+\textbf{[R01] First pilot: prepared data and manifest}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/data/phyco_pilot/manifests}}\par
+{\small training\_manifest.jsonl lists 50 prepared clips; this is not the final number used per adapter.}\par\medskip
+\phantomsection\label{ref:R02}
+\textbf{[R02] First pilot: final trained add-ons}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/adapters}}\par
+{\small gravity/run.json and bounce/run.json each record 16 clips and 100 training steps.}\par\medskip
+\phantomsection\label{ref:R03}
+\textbf{[R03] First pilot: generated video pairs}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/results/heldout_base_vs_lora}}\par
+{\small gravity/ and bounce/ contain comparison.json and the Base/LoRA videos.}\par\medskip
+\phantomsection\label{ref:R04}
+\textbf{[R04] First pilot: automated ratings}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/results/fine_grained_autoeval_report.md}}\par
+{\small The small Qwen pilot reports five Base wins and three LoRA wins across eight pairs.}\par\medskip
+\phantomsection\label{ref:R05}
+\textbf{[R05] Four-property pilot: data}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/data/phyco_properties/manifests/training_manifest.jsonl}}\par
+{\small Lists 200 clips each for force, friction, restitution and deformation.}\par\medskip
+\phantomsection\label{ref:R06}
+\textbf{[R06] Four-property pilot: trained add-ons}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/adapters_properties}}\par
+{\small Each property directory contains run.json, metrics.jsonl and adapter weights.}\par\medskip
+\newpage
+\pagetitle{Where the experiments are stored}{References 7--12. All paths were checked on 16 November 2026.}
+\phantomsection\label{ref:R07}
+\textbf{[R07] Four-property pilot: generated videos}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/results/composition_addition_benchmark_a40}}\par
+{\small Prompt folders contain base.mp4, simple\_add.mp4, normalized\_add.mp4 and parameterized\_add.mp4.}\par\medskip
+\phantomsection\label{ref:R08}
+\textbf{[R08] Four-property pilot: automatic scores}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/results/composition_addition_autoeval_a40.jsonl}}\par
+{\small Unvalidated Qwen ratings, preserved as historical diagnostics.}\par\medskip
+\phantomsection\label{ref:R09}
+\textbf{[R09] Common pool-table data: frozen splits}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/data/composition_v1/manifests}}\par
+{\small train.jsonl, validation.jsonl, test.jsonl, and expert\_force/friction/restitution.jsonl.}\par\medskip
+\phantomsection\label{ref:R10}
+\textbf{[R10] Common pool-table data: converted clips}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/data/composition_v1/clips_12fps}}\par
+{\small train/, validation/ and test/ contain the 97-frame, 12-fps clips.}\par\medskip
+\phantomsection\label{ref:R11}
+\textbf{[R11] Earlier small-model study}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_1_3b/a100_replica/evaluation_v2}}\par
+{\small heldout\_comparison.json records the historical 32-prompt comparison. The project alias says wan22, but the saved base is Wan 2.1.}\par\medskip
+\phantomsection\label{ref:R12}
+\textbf{[R12] Common-data independent LoRAs}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters}}\par
+{\small wan22\_1\_3b/ and wan22\_t2v\_a14b/ each contain force/, friction/ and restitution/; inspect run.json and metrics.jsonl.}\par\medskip
+\newpage
+\pagetitle{Where the experiments are stored}{References 13--18. All paths were checked on 16 November 2026.}
+\phantomsection\label{ref:R13}
+\textbf{[R13] A14B: selected combinations and settings}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b}}\par
+{\small Method directories contain method\_summary.json; fused\_adapter/ holds materialized combinations where applicable.}\par\medskip
+\phantomsection\label{ref:R14}
+\textbf{[R14] Original 11-condition video benchmark}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/renders}}\par
+{\small seed\_00/ to seed\_07/ contain 32 control-cell folders each; 2,816 MP4s total.}\par\medskip
+\phantomsection\label{ref:R15}
+\textbf{[R15] Recent four-condition video benchmark}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/renders}}\par
+{\small Same seed/cell layout; CAT, KnOTS, KnOTS+DARE and OSRM-labelled MP4s; 1,024 videos total.}\par\medskip
+\phantomsection\label{ref:R16}
+\textbf{[R16] Final combined evaluation}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/generated_physics_unified}}\par
+{\small report.json contains summaries; per\_video.jsonl contains the 3,840 video records and tracks.}\par\medskip
+\phantomsection\label{ref:R17}
+\textbf{[R17] OSRM-labelled expert-training branch}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b}}\par
+{\small friction/metrics.jsonl and restitution/metrics.jsonl record zero orthogonality penalty throughout training.}\par\medskip
+\phantomsection\label{ref:R18}
+\textbf{[R18] V-JEPA: configuration and selected model}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/checkpoints/action_predictor}}\par
+{\small train\_config.json, selected\_checkpoint.json and best.pt describe the trained predictor.}\par\medskip
+\newpage
+\pagetitle{Where the experiments are stored}{References 19--24. All paths were checked on 16 November 2026.}
+\phantomsection\label{ref:R19}
+\textbf{[R19] V-JEPA: failed held-out calibration}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/scores/real_calibration_report.json}}\par
+{\small The saved gate is passed=false on 384 source simulation clips.}\par\medskip
+\phantomsection\label{ref:R20}
+\textbf{[R20] Evidence for the OSRM lookup defect}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/docs/paper_lora_composition_2026_11_16/data/osrm_lookup_reproduction.json}}\par
+{\small Small CPU reproduction: original penalty 0, expected aligned penalty 1; correcting the reference prefix gives 1.}\par\medskip
+\phantomsection\label{ref:R21}
+\textbf{[R21] Human evaluation: planned protocol}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/fine_grained_evaluation.md}}\par
+{\small This is a protocol document, not completed human ratings. It needs pool-table-specific questions for the present study.}\par\medskip
+\phantomsection\label{ref:R22}
+\textbf{[R22] Source archives: first date}\par
+{\small\path{/home/vault/v123be/v123be36/phyco_kubric/pool_table_force/2025-09-26.tar.gz}}\par
+{\small Immutable simulator dataset archive.}\par\medskip
+\phantomsection\label{ref:R23}
+\textbf{[R23] Source archives: second date}\par
+{\small\path{/home/vault/v123be/v123be36/phyco_kubric/pool_table_force/2025-09-27.tar.gz}}\par
+{\small Immutable simulator dataset archive.}\par\medskip
+\phantomsection\label{ref:R24}
+\textbf{[R24] Long technical report and evidence}\par
+{\small\path{/home/hpc/v123be/v123be36/video_physical/lora_composition_study/docs/paper_lora_composition_2026_11_16}}\par
+{\small Contains the longer paper, exact configurations, feature records, source hashes and Slurm accounting.}\par\medskip

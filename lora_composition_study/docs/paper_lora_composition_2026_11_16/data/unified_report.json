@@ -1,0 +1,2163 @@
+{
+  "base_id": "wan22_t2v_a14b",
+  "control_cells": 32,
+  "evaluation_id": "evaluation_v4_new_methods",
+  "expected_frames": 97,
+  "fps": 12,
+  "legacy_methods": [
+    "base",
+    "force_expert",
+    "friction_expert",
+    "restitution_expert",
+    "task_arithmetic",
+    "lorahub",
+    "ties",
+    "dare_ties",
+    "ziplora_force_friction",
+    "ziplora_plus_restitution",
+    "router"
+  ],
+  "legacy_per_video": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/generated_physics/per_video.jsonl",
+  "methods": {
+    "base": {
+      "direction_compliance": {
+        "rate": 0.35344827586206895,
+        "rate_ci95": [
+          0.29310344827586204,
+          0.41810344827586204
+        ],
+        "scorable_direction_videos": 232
+      },
+      "direction_soft_adherence": {
+        "count": 232,
+        "soft_adherence": 0.5186271887573871,
+        "soft_adherence_ci95": [
+          0.4695315988896325,
+          0.5670488758404189
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 110,
+        "expected_effect_rate": 0.5363636363636364,
+        "expected_effect_rate_ci95": [
+          0.44545454545454544,
+          0.6272727272727273
+        ],
+        "soft_adherence": {
+          "count": 110,
+          "soft_adherence": 0.506122362258657,
+          "soft_adherence_ci95": [
+            0.45156471068491966,
+            0.5617645342989634
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 110,
+        "expected_effect_rate": 0.4909090909090909,
+        "expected_effect_rate_ci95": [
+          0.39090909090909093,
+          0.5818181818181818
+        ],
+        "soft_adherence": {
+          "count": 110,
+          "soft_adherence": 0.46101389278106714,
+          "soft_adherence_ci95": [
+            0.3944928895894183,
+            0.5247220618421591
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 111,
+        "expected_effect_rate": 0.4774774774774775,
+        "expected_effect_rate_ci95": [
+          0.38738738738738737,
+          0.5677927927927915
+        ],
+        "soft_adherence": {
+          "count": 111,
+          "soft_adherence": 0.4987467638029806,
+          "soft_adherence_ci95": [
+            0.4568875431197966,
+            0.5393186482081395
+          ]
+        }
+      },
+      "scorable_videos": 237,
+      "tracking_coverage_mean": 0.9377416237113402,
+      "videos": 256
+    },
+    "cat_soup": {
+      "direction_compliance": {
+        "rate": 0.319672131147541,
+        "rate_ci95": [
+          0.26229508196721313,
+          0.38114754098360654
+        ],
+        "scorable_direction_videos": 244
+      },
+      "direction_soft_adherence": {
+        "count": 244,
+        "soft_adherence": 0.4852995331002539,
+        "soft_adherence_ci95": [
+          0.4425900139726833,
+          0.5295140075643033
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.4344262295081967,
+        "expected_effect_rate_ci95": [
+          0.3524590163934426,
+          0.5245901639344263
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.46976309665111227,
+          "soft_adherence_ci95": [
+            0.4200744437036563,
+            0.5220856321890682
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.5081967213114754,
+        "expected_effect_rate_ci95": [
+          0.4260245901639344,
+          0.5983606557377049
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.49993243081477723,
+          "soft_adherence_ci95": [
+            0.4387613560529953,
+            0.5678094319988851
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 115,
+        "expected_effect_rate": 0.40869565217391307,
+        "expected_effect_rate_ci95": [
+          0.3217391304347826,
+          0.4956521739130435
+        ],
+        "soft_adherence": {
+          "count": 115,
+          "soft_adherence": 0.4403545358421618,
+          "soft_adherence_ci95": [
+            0.40214641976316157,
+            0.4766648650765442
+          ]
+        }
+      },
+      "scorable_videos": 250,
+      "tracking_coverage_mean": 0.9832474226804123,
+      "videos": 256
+    },
+    "dare_ties": {
+      "direction_compliance": {
+        "rate": 0.37777777777777777,
+        "rate_ci95": [
+          0.31555555555555553,
+          0.44
+        ],
+        "scorable_direction_videos": 225
+      },
+      "direction_soft_adherence": {
+        "count": 225,
+        "soft_adherence": 0.5195938916029724,
+        "soft_adherence_ci95": [
+          0.47229298327193286,
+          0.5657812322066516
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 108,
+        "expected_effect_rate": 0.4351851851851852,
+        "expected_effect_rate_ci95": [
+          0.3333333333333333,
+          0.5277777777777778
+        ],
+        "soft_adherence": {
+          "count": 108,
+          "soft_adherence": 0.4764336132729242,
+          "soft_adherence_ci95": [
+            0.42632700746064023,
+            0.5263843630733279
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 107,
+        "expected_effect_rate": 0.4766355140186916,
+        "expected_effect_rate_ci95": [
+          0.38317757009345793,
+          0.5700934579439252
+        ],
+        "soft_adherence": {
+          "count": 107,
+          "soft_adherence": 0.512770809465082,
+          "soft_adherence_ci95": [
+            0.45752236579656197,
+            0.567250446544382
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 110,
+        "expected_effect_rate": 0.5,
+        "expected_effect_rate_ci95": [
+          0.4,
+          0.5909090909090909
+        ],
+        "soft_adherence": {
+          "count": 110,
+          "soft_adherence": 0.4963452217775629,
+          "soft_adherence_ci95": [
+            0.4523146630642393,
+            0.5409309009519281
+          ]
+        }
+      },
+      "scorable_videos": 232,
+      "tracking_coverage_mean": 0.9405605670103093,
+      "videos": 256
+    },
+    "force_expert": {
+      "direction_compliance": {
+        "rate": 0.3237704918032787,
+        "rate_ci95": [
+          0.26639344262295084,
+          0.38524590163934425
+        ],
+        "scorable_direction_videos": 244
+      },
+      "direction_soft_adherence": {
+        "count": 244,
+        "soft_adherence": 0.4875492695648874,
+        "soft_adherence_ci95": [
+          0.4446111603455222,
+          0.5325455187809993
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.4344262295081967,
+        "expected_effect_rate_ci95": [
+          0.3524590163934426,
+          0.5245901639344263
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.4705949527266428,
+          "soft_adherence_ci95": [
+            0.42089159193828457,
+            0.5229203861816322
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.5,
+        "expected_effect_rate_ci95": [
+          0.4098360655737705,
+          0.5901639344262295
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.4973558102496916,
+          "soft_adherence_ci95": [
+            0.4361865657944162,
+            0.5634520145636441
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 115,
+        "expected_effect_rate": 0.4,
+        "expected_effect_rate_ci95": [
+          0.3130434782608696,
+          0.48695652173913045
+        ],
+        "soft_adherence": {
+          "count": 115,
+          "soft_adherence": 0.4388638526447708,
+          "soft_adherence_ci95": [
+            0.4009495414555776,
+            0.47606099588618617
+          ]
+        }
+      },
+      "scorable_videos": 250,
+      "tracking_coverage_mean": 0.9833279639175257,
+      "videos": 256
+    },
+    "friction_expert": {
+      "direction_compliance": {
+        "rate": 0.2931726907630522,
+        "rate_ci95": [
+          0.23694779116465864,
+          0.3493975903614458
+        ],
+        "scorable_direction_videos": 249
+      },
+      "direction_soft_adherence": {
+        "count": 249,
+        "soft_adherence": 0.4772329174069034,
+        "soft_adherence_ci95": [
+          0.4344508681241552,
+          0.5206578475802098
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.6065573770491803,
+        "expected_effect_rate_ci95": [
+          0.5163934426229508,
+          0.6885245901639344
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.5298362257724991,
+          "soft_adherence_ci95": [
+            0.4895801641153909,
+            0.5689571235349437
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.47540983606557374,
+        "expected_effect_rate_ci95": [
+          0.38524590163934425,
+          0.5655737704918032
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.4782207757292793,
+          "soft_adherence_ci95": [
+            0.443894696485636,
+            0.5115880618240791
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 121,
+        "expected_effect_rate": 0.4297520661157025,
+        "expected_effect_rate_ci95": [
+          0.34710743801652894,
+          0.5206611570247934
+        ],
+        "soft_adherence": {
+          "count": 121,
+          "soft_adherence": 0.4881623748908205,
+          "soft_adherence_ci95": [
+            0.44552795616754726,
+            0.5321418902421392
+          ]
+        }
+      },
+      "scorable_videos": 250,
+      "tracking_coverage_mean": 0.9843347293814433,
+      "videos": 256
+    },
+    "knots_dare_ties": {
+      "direction_compliance": {
+        "rate": 0.3263598326359833,
+        "rate_ci95": [
+          0.26778242677824265,
+          0.38493723849372385
+        ],
+        "scorable_direction_videos": 239
+      },
+      "direction_soft_adherence": {
+        "count": 239,
+        "soft_adherence": 0.5040511410214392,
+        "soft_adherence_ci95": [
+          0.4583471046450434,
+          0.5484093639249358
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 116,
+        "expected_effect_rate": 0.5172413793103449,
+        "expected_effect_rate_ci95": [
+          0.43103448275862066,
+          0.6036637931034471
+        ],
+        "soft_adherence": {
+          "count": 116,
+          "soft_adherence": 0.5158139373301353,
+          "soft_adherence_ci95": [
+            0.4667359119781425,
+            0.5655659785800314
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 115,
+        "expected_effect_rate": 0.48695652173913045,
+        "expected_effect_rate_ci95": [
+          0.4,
+          0.5739130434782609
+        ],
+        "soft_adherence": {
+          "count": 115,
+          "soft_adherence": 0.4824441069636013,
+          "soft_adherence_ci95": [
+            0.4049910599761736,
+            0.5572655992226805
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 113,
+        "expected_effect_rate": 0.5486725663716814,
+        "expected_effect_rate_ci95": [
+          0.46017699115044247,
+          0.6371681415929203
+        ],
+        "soft_adherence": {
+          "count": 113,
+          "soft_adherence": 0.5425965910298696,
+          "soft_adherence_ci95": [
+            0.5064179010865179,
+            0.5789630268669668
+          ]
+        }
+      },
+      "scorable_videos": 243,
+      "tracking_coverage_mean": 0.9527625644329897,
+      "videos": 256
+    },
+    "knots_ties": {
+      "direction_compliance": {
+        "rate": 0.30708661417322836,
+        "rate_ci95": [
+          0.25196850393700787,
+          0.36220472440944884
+        ],
+        "scorable_direction_videos": 254
+      },
+      "direction_soft_adherence": {
+        "count": 254,
+        "soft_adherence": 0.49878163615930915,
+        "soft_adherence_ci95": [
+          0.4555122922311827,
+          0.5393380065725597
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 126,
+        "expected_effect_rate": 0.3412698412698413,
+        "expected_effect_rate_ci95": [
+          0.25396825396825395,
+          0.42063492063492064
+        ],
+        "soft_adherence": {
+          "count": 126,
+          "soft_adherence": 0.4552200607894802,
+          "soft_adherence_ci95": [
+            0.4153146991192175,
+            0.4941965526775739
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 126,
+        "expected_effect_rate": 0.48412698412698413,
+        "expected_effect_rate_ci95": [
+          0.3966269841269841,
+          0.5714285714285714
+        ],
+        "soft_adherence": {
+          "count": 126,
+          "soft_adherence": 0.4967333741797782,
+          "soft_adherence_ci95": [
+            0.46164873408984697,
+            0.5319282121920237
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 124,
+        "expected_effect_rate": 0.4274193548387097,
+        "expected_effect_rate_ci95": [
+          0.3387096774193548,
+          0.5161290322580645
+        ],
+        "soft_adherence": {
+          "count": 124,
+          "soft_adherence": 0.4694966185137754,
+          "soft_adherence_ci95": [
+            0.41821428250545045,
+            0.5174264210350995
+          ]
+        }
+      },
+      "scorable_videos": 254,
+      "tracking_coverage_mean": 0.990576675257732,
+      "videos": 256
+    },
+    "lorahub": {
+      "direction_compliance": {
+        "rate": 0.319672131147541,
+        "rate_ci95": [
+          0.26229508196721313,
+          0.38114754098360654
+        ],
+        "scorable_direction_videos": 244
+      },
+      "direction_soft_adherence": {
+        "count": 244,
+        "soft_adherence": 0.4854993450632178,
+        "soft_adherence_ci95": [
+          0.4427006841158417,
+          0.5298741989751103
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.4426229508196721,
+        "expected_effect_rate_ci95": [
+          0.36065573770491804,
+          0.5327868852459017
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.47141340140710214,
+          "soft_adherence_ci95": [
+            0.4224730305915986,
+            0.5233103870910112
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.5081967213114754,
+        "expected_effect_rate_ci95": [
+          0.4260245901639344,
+          0.5983606557377049
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.4997715334507321,
+          "soft_adherence_ci95": [
+            0.43860045868895026,
+            0.5678013871306828
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 115,
+        "expected_effect_rate": 0.4,
+        "expected_effect_rate_ci95": [
+          0.3130434782608696,
+          0.48695652173913045
+        ],
+        "soft_adherence": {
+          "count": 115,
+          "soft_adherence": 0.4380356953090537,
+          "soft_adherence_ci95": [
+            0.40017223666443946,
+            0.4752299259206352
+          ]
+        }
+      },
+      "scorable_videos": 250,
+      "tracking_coverage_mean": 0.983287693298969,
+      "videos": 256
+    },
+    "osrm_knots_ties": {
+      "direction_compliance": {
+        "rate": 0.3794466403162055,
+        "rate_ci95": [
+          0.3201581027667984,
+          0.43873517786561267
+        ],
+        "scorable_direction_videos": 253
+      },
+      "direction_soft_adherence": {
+        "count": 253,
+        "soft_adherence": 0.5325364647311669,
+        "soft_adherence_ci95": [
+          0.4899522880420948,
+          0.5766983006778091
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 127,
+        "expected_effect_rate": 0.48031496062992124,
+        "expected_effect_rate_ci95": [
+          0.3937007874015748,
+          0.5590551181102362
+        ],
+        "soft_adherence": {
+          "count": 127,
+          "soft_adherence": 0.49537808755953044,
+          "soft_adherence_ci95": [
+            0.4475232501616153,
+            0.5379556187279517
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 127,
+        "expected_effect_rate": 0.5511811023622047,
+        "expected_effect_rate_ci95": [
+          0.47244094488188976,
+          0.6456692913385826
+        ],
+        "soft_adherence": {
+          "count": 127,
+          "soft_adherence": 0.5222535572839414,
+          "soft_adherence_ci95": [
+            0.4752766007627127,
+            0.5734983466864658
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 122,
+        "expected_effect_rate": 0.39344262295081966,
+        "expected_effect_rate_ci95": [
+          0.30327868852459017,
+          0.4756147540983595
+        ],
+        "soft_adherence": {
+          "count": 122,
+          "soft_adherence": 0.47703359957870617,
+          "soft_adherence_ci95": [
+            0.4391162617940354,
+            0.5127842029328867
+          ]
+        }
+      },
+      "scorable_videos": 255,
+      "tracking_coverage_mean": 0.9918250644329897,
+      "videos": 256
+    },
+    "restitution_expert": {
+      "direction_compliance": {
+        "rate": 0.3203125,
+        "rate_ci95": [
+          0.26171875,
+          0.37890625
+        ],
+        "scorable_direction_videos": 256
+      },
+      "direction_soft_adherence": {
+        "count": 256,
+        "soft_adherence": 0.5252194751925741,
+        "soft_adherence_ci95": [
+          0.4809730183078084,
+          0.5682895846422895
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 128,
+        "expected_effect_rate": 0.484375,
+        "expected_effect_rate_ci95": [
+          0.3984375,
+          0.5703125
+        ],
+        "soft_adherence": {
+          "count": 128,
+          "soft_adherence": 0.47632332547692535,
+          "soft_adherence_ci95": [
+            0.43792882814458667,
+            0.5113752111337279
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 128,
+        "expected_effect_rate": 0.6015625,
+        "expected_effect_rate_ci95": [
+          0.515625,
+          0.6875
+        ],
+        "soft_adherence": {
+          "count": 128,
+          "soft_adherence": 0.5182405187615732,
+          "soft_adherence_ci95": [
+            0.49476832743455224,
+            0.5421466932903353
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 128,
+        "expected_effect_rate": 0.53125,
+        "expected_effect_rate_ci95": [
+          0.4453125,
+          0.6171875
+        ],
+        "soft_adherence": {
+          "count": 128,
+          "soft_adherence": 0.5082077855168377,
+          "soft_adherence_ci95": [
+            0.46146150721889395,
+            0.5523396549261804
+          ]
+        }
+      },
+      "scorable_videos": 256,
+      "tracking_coverage_mean": 0.9984294458762887,
+      "videos": 256
+    },
+    "router": {
+      "direction_compliance": {
+        "rate": 0.3241758241758242,
+        "rate_ci95": [
+          0.25810439560439563,
+          0.3956043956043956
+        ],
+        "scorable_direction_videos": 182
+      },
+      "direction_soft_adherence": {
+        "count": 182,
+        "soft_adherence": 0.4766038114762298,
+        "soft_adherence_ci95": [
+          0.4216182405384035,
+          0.5322902300866384
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 74,
+        "expected_effect_rate": 0.5405405405405406,
+        "expected_effect_rate_ci95": [
+          0.4189189189189189,
+          0.6486486486486487
+        ],
+        "soft_adherence": {
+          "count": 74,
+          "soft_adherence": 0.4894072034316018,
+          "soft_adherence_ci95": [
+            0.4244221161330371,
+            0.5504214839471762
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 72,
+        "expected_effect_rate": 0.5,
+        "expected_effect_rate_ci95": [
+          0.3888888888888889,
+          0.625
+        ],
+        "soft_adherence": {
+          "count": 72,
+          "soft_adherence": 0.45915240859340184,
+          "soft_adherence_ci95": [
+            0.39451944569451963,
+            0.5276474764499639
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 72,
+        "expected_effect_rate": 0.4444444444444444,
+        "expected_effect_rate_ci95": [
+          0.3194444444444444,
+          0.5555555555555556
+        ],
+        "soft_adherence": {
+          "count": 72,
+          "soft_adherence": 0.5169293341427648,
+          "soft_adherence_ci95": [
+            0.45458962119315494,
+            0.5744289814241816
+          ]
+        }
+      },
+      "scorable_videos": 186,
+      "tracking_coverage_mean": 0.8145940721649485,
+      "videos": 256
+    },
+    "task_arithmetic": {
+      "direction_compliance": {
+        "rate": 0.3987730061349693,
+        "rate_ci95": [
+          0.31901840490797545,
+          0.4723926380368098
+        ],
+        "scorable_direction_videos": 163
+      },
+      "direction_soft_adherence": {
+        "count": 163,
+        "soft_adherence": 0.5350357307763239,
+        "soft_adherence_ci95": [
+          0.4742706767379555,
+          0.5937218567566769
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 68,
+        "expected_effect_rate": 0.4117647058823529,
+        "expected_effect_rate_ci95": [
+          0.29411764705882354,
+          0.5294117647058824
+        ],
+        "soft_adherence": {
+          "count": 68,
+          "soft_adherence": 0.45371819549814957,
+          "soft_adherence_ci95": [
+            0.39768000747459714,
+            0.5089184468378865
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 61,
+        "expected_effect_rate": 0.5245901639344263,
+        "expected_effect_rate_ci95": [
+          0.39344262295081966,
+          0.6397540983606536
+        ],
+        "soft_adherence": {
+          "count": 61,
+          "soft_adherence": 0.5201791564576193,
+          "soft_adherence_ci95": [
+            0.45101770882665726,
+            0.5879051616025429
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 59,
+        "expected_effect_rate": 0.5254237288135594,
+        "expected_effect_rate_ci95": [
+          0.3898305084745763,
+          0.6610169491525424
+        ],
+        "soft_adherence": {
+          "count": 59,
+          "soft_adherence": 0.5641011872059426,
+          "soft_adherence_ci95": [
+            0.5014491723984338,
+            0.6265177189180553
+          ]
+        }
+      },
+      "scorable_videos": 163,
+      "tracking_coverage_mean": 0.7397309922680413,
+      "videos": 256
+    },
+    "ties": {
+      "direction_compliance": {
+        "rate": 0.37751004016064255,
+        "rate_ci95": [
+          0.3211847389558233,
+          0.44176706827309237
+        ],
+        "scorable_direction_videos": 249
+      },
+      "direction_soft_adherence": {
+        "count": 249,
+        "soft_adherence": 0.5165231170972038,
+        "soft_adherence_ci95": [
+          0.47116310019034374,
+          0.561828523270886
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 124,
+        "expected_effect_rate": 0.5483870967741935,
+        "expected_effect_rate_ci95": [
+          0.4596774193548387,
+          0.6370967741935484
+        ],
+        "soft_adherence": {
+          "count": 124,
+          "soft_adherence": 0.5229002860969921,
+          "soft_adherence_ci95": [
+            0.4799080042762292,
+            0.5637805825412945
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 124,
+        "expected_effect_rate": 0.5403225806451613,
+        "expected_effect_rate_ci95": [
+          0.45161290322580644,
+          0.6290322580645161
+        ],
+        "soft_adherence": {
+          "count": 124,
+          "soft_adherence": 0.504407519719664,
+          "soft_adherence_ci95": [
+            0.4618107166387512,
+            0.5481772928216112
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 117,
+        "expected_effect_rate": 0.5042735042735043,
+        "expected_effect_rate_ci95": [
+          0.41025641025641024,
+          0.5897435897435898
+        ],
+        "soft_adherence": {
+          "count": 117,
+          "soft_adherence": 0.5148265406691691,
+          "soft_adherence_ci95": [
+            0.473006254036881,
+            0.553918466502789
+          ]
+        }
+      },
+      "scorable_videos": 252,
+      "tracking_coverage_mean": 0.9856233891752577,
+      "videos": 256
+    },
+    "ziplora_force_friction": {
+      "direction_compliance": {
+        "rate": 0.384,
+        "rate_ci95": [
+          0.328,
+          0.444
+        ],
+        "scorable_direction_videos": 250
+      },
+      "direction_soft_adherence": {
+        "count": 250,
+        "soft_adherence": 0.5438029964943215,
+        "soft_adherence_ci95": [
+          0.5011559930360683,
+          0.586436202357293
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 126,
+        "expected_effect_rate": 0.49206349206349204,
+        "expected_effect_rate_ci95": [
+          0.40476190476190477,
+          0.5793650793650794
+        ],
+        "soft_adherence": {
+          "count": 126,
+          "soft_adherence": 0.5139201269096807,
+          "soft_adherence_ci95": [
+            0.47038267561406694,
+            0.561432705317064
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 125,
+        "expected_effect_rate": 0.504,
+        "expected_effect_rate_ci95": [
+          0.416,
+          0.592
+        ],
+        "soft_adherence": {
+          "count": 125,
+          "soft_adherence": 0.4974684788906405,
+          "soft_adherence_ci95": [
+            0.45181051728970517,
+            0.5405056071782289
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 119,
+        "expected_effect_rate": 0.453781512605042,
+        "expected_effect_rate_ci95": [
+          0.3697478991596639,
+          0.5378151260504201
+        ],
+        "soft_adherence": {
+          "count": 119,
+          "soft_adherence": 0.49960421500210916,
+          "soft_adherence_ci95": [
+            0.45799472309973616,
+            0.5403533631393523
+          ]
+        }
+      },
+      "scorable_videos": 253,
+      "tracking_coverage_mean": 0.9892074742268041,
+      "videos": 256
+    },
+    "ziplora_plus_restitution": {
+      "direction_compliance": {
+        "rate": 0.36693548387096775,
+        "rate_ci95": [
+          0.31048387096774194,
+          0.4314516129032258
+        ],
+        "scorable_direction_videos": 248
+      },
+      "direction_soft_adherence": {
+        "count": 248,
+        "soft_adherence": 0.5230541053355097,
+        "soft_adherence_ci95": [
+          0.47784935494573555,
+          0.5704768982572612
+        ]
+      },
+      "force_contrast": {
+        "comparable_pairs": 124,
+        "expected_effect_rate": 0.4112903225806452,
+        "expected_effect_rate_ci95": [
+          0.33064516129032256,
+          0.5080645161290323
+        ],
+        "soft_adherence": {
+          "count": 124,
+          "soft_adherence": 0.4669266800507709,
+          "soft_adherence_ci95": [
+            0.4172034426752679,
+            0.5174556153090892
+          ]
+        }
+      },
+      "friction_contrast": {
+        "comparable_pairs": 124,
+        "expected_effect_rate": 0.532258064516129,
+        "expected_effect_rate_ci95": [
+          0.4435483870967742,
+          0.6209677419354839
+        ],
+        "soft_adherence": {
+          "count": 124,
+          "soft_adherence": 0.4962114736632897,
+          "soft_adherence_ci95": [
+            0.4473116449526791,
+            0.5456667536985051
+          ]
+        }
+      },
+      "restitution_contrast": {
+        "comparable_pairs": 123,
+        "expected_effect_rate": 0.5365853658536586,
+        "expected_effect_rate_ci95": [
+          0.44715447154471544,
+          0.6260162601626016
+        ],
+        "soft_adherence": {
+          "count": 123,
+          "soft_adherence": 0.5212072885433355,
+          "soft_adherence_ci95": [
+            0.48701122560113785,
+            0.5548974742114053
+          ]
+        }
+      },
+      "scorable_videos": 252,
+      "tracking_coverage_mean": 0.9875966494845361,
+      "videos": 256
+    }
+  },
+  "metric_scope": "generated MP4 trajectory contrasts; not denoising MSE or human-study results",
+  "new_methods": [
+    "cat_soup",
+    "knots_ties",
+    "knots_dare_ties",
+    "osrm_knots_ties"
+  ],
+  "new_render_root": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/renders",
+  "paired_vs_base": {
+    "cat_soup": {
+      "direction": {
+        "matched_units": 220,
+        "mean_soft_adherence_delta": {
+          "count": 220,
+          "mean_soft_adherence_delta": -0.030465053287613737,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09485900708427569,
+            0.03327751068852319
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 220,
+          "probability_better_than_base": 0.4818181818181818,
+          "probability_better_than_base_ci95": [
+            0.41363636363636364,
+            0.5454545454545454
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 104,
+        "mean_soft_adherence_delta": {
+          "count": 104,
+          "mean_soft_adherence_delta": -0.027302376026319138,
+          "mean_soft_adherence_delta_ci95": [
+            -0.10906283791185446,
+            0.05191365961254479
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 104,
+          "probability_better_than_base": 0.4807692307692308,
+          "probability_better_than_base_ci95": [
+            0.38461538461538464,
+            0.5769230769230769
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 104,
+        "mean_soft_adherence_delta": {
+          "count": 104,
+          "mean_soft_adherence_delta": 0.04135903217196674,
+          "mean_soft_adherence_delta_ci95": [
+            -0.058716443281232725,
+            0.13719355493634344
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 104,
+          "probability_better_than_base": 0.47115384615384615,
+          "probability_better_than_base_ci95": [
+            0.375,
+            0.5576923076923077
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 98,
+        "mean_soft_adherence_delta": {
+          "count": 98,
+          "mean_soft_adherence_delta": -0.05516939621217969,
+          "mean_soft_adherence_delta_ci95": [
+            -0.11406763943652103,
+            0.0020811841440678673
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 98,
+          "probability_better_than_base": 0.46938775510204084,
+          "probability_better_than_base_ci95": [
+            0.37729591836734694,
+            0.5714285714285714
+          ]
+        }
+      }
+    },
+    "dare_ties": {
+      "direction": {
+        "matched_units": 204,
+        "mean_soft_adherence_delta": {
+          "count": 204,
+          "mean_soft_adherence_delta": 0.016176567332453443,
+          "mean_soft_adherence_delta_ci95": [
+            -0.05142151450120004,
+            0.08372653005148695
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 204,
+          "probability_better_than_base": 0.5294117647058824,
+          "probability_better_than_base_ci95": [
+            0.46078431372549017,
+            0.5980392156862745
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 93,
+        "mean_soft_adherence_delta": {
+          "count": 93,
+          "mean_soft_adherence_delta": -0.05656000095063323,
+          "mean_soft_adherence_delta_ci95": [
+            -0.1271545462720645,
+            0.016787561321918356
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 93,
+          "probability_better_than_base": 0.45161290322580644,
+          "probability_better_than_base_ci95": [
+            0.3548387096774194,
+            0.5483870967741935
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 91,
+        "mean_soft_adherence_delta": {
+          "count": 91,
+          "mean_soft_adherence_delta": 0.07142327702478944,
+          "mean_soft_adherence_delta_ci95": [
+            -0.01182508982225276,
+            0.15946723783435393
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 91,
+          "probability_better_than_base": 0.5824175824175825,
+          "probability_better_than_base_ci95": [
+            0.4835164835164835,
+            0.6813186813186813
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 95,
+        "mean_soft_adherence_delta": {
+          "count": 95,
+          "mean_soft_adherence_delta": -0.014884325977449504,
+          "mean_soft_adherence_delta_ci95": [
+            -0.07805376022351544,
+            0.05177832171870702
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 95,
+          "probability_better_than_base": 0.49473684210526314,
+          "probability_better_than_base_ci95": [
+            0.4,
+            0.5897368421052617
+          ]
+        }
+      }
+    },
+    "force_expert": {
+      "direction": {
+        "matched_units": 220,
+        "mean_soft_adherence_delta": {
+          "count": 220,
+          "mean_soft_adherence_delta": -0.027969891026838393,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0921337308245329,
+            0.03521140243420097
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 220,
+          "probability_better_than_base": 0.4863636363636364,
+          "probability_better_than_base_ci95": [
+            0.41818181818181815,
+            0.55
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 104,
+        "mean_soft_adherence_delta": {
+          "count": 104,
+          "mean_soft_adherence_delta": -0.026326544860792923,
+          "mean_soft_adherence_delta_ci95": [
+            -0.10781574497708596,
+            0.05232282903262825
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 104,
+          "probability_better_than_base": 0.4807692307692308,
+          "probability_better_than_base_ci95": [
+            0.38461538461538464,
+            0.5769230769230769
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 104,
+        "mean_soft_adherence_delta": {
+          "count": 104,
+          "mean_soft_adherence_delta": 0.03833645804753935,
+          "mean_soft_adherence_delta_ci95": [
+            -0.06087408829580498,
+            0.13511301519230337
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 104,
+          "probability_better_than_base": 0.46153846153846156,
+          "probability_better_than_base_ci95": [
+            0.36538461538461536,
+            0.5576923076923077
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 98,
+        "mean_soft_adherence_delta": {
+          "count": 98,
+          "mean_soft_adherence_delta": -0.05691866731115903,
+          "mean_soft_adherence_delta_ci95": [
+            -0.11532185176600288,
+            0.0005861394455071888
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 98,
+          "probability_better_than_base": 0.45918367346938777,
+          "probability_better_than_base_ci95": [
+            0.3673469387755102,
+            0.5612244897959183
+          ]
+        }
+      }
+    },
+    "friction_expert": {
+      "direction": {
+        "matched_units": 226,
+        "mean_soft_adherence_delta": {
+          "count": 226,
+          "mean_soft_adherence_delta": -0.04042174877881449,
+          "mean_soft_adherence_delta_ci95": [
+            -0.11715281015197086,
+            0.03032160870354564
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 226,
+          "probability_better_than_base": 0.4557522123893805,
+          "probability_better_than_base_ci95": [
+            0.3893805309734513,
+            0.5221238938053098
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 106,
+        "mean_soft_adherence_delta": {
+          "count": 106,
+          "mean_soft_adherence_delta": 0.005222625213999888,
+          "mean_soft_adherence_delta_ci95": [
+            -0.060686028994235815,
+            0.07144867799387584
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 106,
+          "probability_better_than_base": 0.4811320754716981,
+          "probability_better_than_base_ci95": [
+            0.3867924528301887,
+            0.5754716981132075
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 105,
+        "mean_soft_adherence_delta": {
+          "count": 105,
+          "mean_soft_adherence_delta": 0.020872953295892973,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0601941500664626,
+            0.09965964164385964
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 105,
+          "probability_better_than_base": 0.5333333333333333,
+          "probability_better_than_base_ci95": [
+            0.4380952380952381,
+            0.6285714285714286
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 105,
+        "mean_soft_adherence_delta": {
+          "count": 105,
+          "mean_soft_adherence_delta": -0.006350127079355876,
+          "mean_soft_adherence_delta_ci95": [
+            -0.06601987994701763,
+            0.0566868013048852
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 105,
+          "probability_better_than_base": 0.4857142857142857,
+          "probability_better_than_base_ci95": [
+            0.3904761904761905,
+            0.580952380952381
+          ]
+        }
+      }
+    },
+    "knots_dare_ties": {
+      "direction": {
+        "matched_units": 216,
+        "mean_soft_adherence_delta": {
+          "count": 216,
+          "mean_soft_adherence_delta": -0.015659398827178525,
+          "mean_soft_adherence_delta_ci95": [
+            -0.08483796214448228,
+            0.050351389788081624
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 216,
+          "probability_better_than_base": 0.4861111111111111,
+          "probability_better_than_base_ci95": [
+            0.4212962962962963,
+            0.5509259259259259
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 99,
+        "mean_soft_adherence_delta": {
+          "count": 99,
+          "mean_soft_adherence_delta": 0.01561920418320885,
+          "mean_soft_adherence_delta_ci95": [
+            -0.06185934160315752,
+            0.09857464867893392
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 99,
+          "probability_better_than_base": 0.4444444444444444,
+          "probability_better_than_base_ci95": [
+            0.35353535353535354,
+            0.5454545454545454
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 99,
+        "mean_soft_adherence_delta": {
+          "count": 99,
+          "mean_soft_adherence_delta": 0.016120291165346582,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0798738701766348,
+            0.12429291840660389
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 99,
+          "probability_better_than_base": 0.47474747474747475,
+          "probability_better_than_base_ci95": [
+            0.37373737373737376,
+            0.5757575757575758
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 97,
+        "mean_soft_adherence_delta": {
+          "count": 97,
+          "mean_soft_adherence_delta": 0.05242627106494688,
+          "mean_soft_adherence_delta_ci95": [
+            -0.011048679312541118,
+            0.12002678480465886
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 97,
+          "probability_better_than_base": 0.5876288659793815,
+          "probability_better_than_base_ci95": [
+            0.4948453608247423,
+            0.6907216494845361
+          ]
+        }
+      }
+    },
+    "knots_ties": {
+      "direction": {
+        "matched_units": 231,
+        "mean_soft_adherence_delta": {
+          "count": 231,
+          "mean_soft_adherence_delta": -0.030770573458364394,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09581884854663707,
+            0.03813159989107944
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 231,
+          "probability_better_than_base": 0.4805194805194805,
+          "probability_better_than_base_ci95": [
+            0.4155844155844156,
+            0.5454545454545454
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 108,
+        "mean_soft_adherence_delta": {
+          "count": 108,
+          "mean_soft_adherence_delta": -0.024782152069918753,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09364059179490293,
+            0.04493224096780726
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 108,
+          "probability_better_than_base": 0.48148148148148145,
+          "probability_better_than_base_ci95": [
+            0.3888888888888889,
+            0.5740740740740741
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 108,
+        "mean_soft_adherence_delta": {
+          "count": 108,
+          "mean_soft_adherence_delta": 0.03370261208524788,
+          "mean_soft_adherence_delta_ci95": [
+            -0.04167192035690755,
+            0.11121754919363351
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 108,
+          "probability_better_than_base": 0.5,
+          "probability_better_than_base_ci95": [
+            0.4074074074074074,
+            0.5925925925925926
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 107,
+        "mean_soft_adherence_delta": {
+          "count": 107,
+          "mean_soft_adherence_delta": -0.02790956496204214,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09881119698750594,
+            0.03847407641038221
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 107,
+          "probability_better_than_base": 0.48598130841121495,
+          "probability_better_than_base_ci95": [
+            0.3925233644859813,
+            0.5794392523364486
+          ]
+        }
+      }
+    },
+    "lorahub": {
+      "direction": {
+        "matched_units": 220,
+        "mean_soft_adherence_delta": {
+          "count": 220,
+          "mean_soft_adherence_delta": -0.030243443655962977,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09463185721183365,
+            0.033458407289793046
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 220,
+          "probability_better_than_base": 0.4818181818181818,
+          "probability_better_than_base_ci95": [
+            0.41363636363636364,
+            0.5454545454545454
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 104,
+        "mean_soft_adherence_delta": {
+          "count": 104,
+          "mean_soft_adherence_delta": -0.02536644160102334,
+          "mean_soft_adherence_delta_ci95": [
+            -0.10694855584946954,
+            0.053094708404513476
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 104,
+          "probability_better_than_base": 0.4807692307692308,
+          "probability_better_than_base_ci95": [
+            0.38461538461538464,
+            0.5769230769230769
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 104,
+        "mean_soft_adherence_delta": {
+          "count": 104,
+          "mean_soft_adherence_delta": 0.0411702871872215,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0587205874854777,
+            0.1369302204254917
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 104,
+          "probability_better_than_base": 0.47115384615384615,
+          "probability_better_than_base_ci95": [
+            0.375,
+            0.5576923076923077
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 98,
+        "mean_soft_adherence_delta": {
+          "count": 98,
+          "mean_soft_adherence_delta": -0.05789048459286775,
+          "mean_soft_adherence_delta_ci95": [
+            -0.11726548632942031,
+            -0.0003115324526774852
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 98,
+          "probability_better_than_base": 0.45918367346938777,
+          "probability_better_than_base_ci95": [
+            0.3673469387755102,
+            0.5612244897959183
+          ]
+        }
+      }
+    },
+    "osrm_knots_ties": {
+      "direction": {
+        "matched_units": 230,
+        "mean_soft_adherence_delta": {
+          "count": 230,
+          "mean_soft_adherence_delta": 0.006826131498673021,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0635099328890293,
+            0.08129143053289722
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 230,
+          "probability_better_than_base": 0.48695652173913045,
+          "probability_better_than_base_ci95": [
+            0.4217391304347826,
+            0.5521739130434783
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 109,
+        "mean_soft_adherence_delta": {
+          "count": 109,
+          "mean_soft_adherence_delta": -0.0363622960166792,
+          "mean_soft_adherence_delta_ci95": [
+            -0.10689440567280328,
+            0.03781137634239072
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 109,
+          "probability_better_than_base": 0.42201834862385323,
+          "probability_better_than_base_ci95": [
+            0.3302752293577982,
+            0.5137614678899083
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 109,
+        "mean_soft_adherence_delta": {
+          "count": 109,
+          "mean_soft_adherence_delta": 0.07374735741536904,
+          "mean_soft_adherence_delta_ci95": [
+            -0.011128452087259233,
+            0.15617116649696355
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 109,
+          "probability_better_than_base": 0.5504587155963303,
+          "probability_better_than_base_ci95": [
+            0.44954128440366975,
+            0.6422018348623854
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 105,
+        "mean_soft_adherence_delta": {
+          "count": 105,
+          "mean_soft_adherence_delta": -0.031104244173878148,
+          "mean_soft_adherence_delta_ci95": [
+            -0.08785797381841663,
+            0.02717939859520998
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 105,
+          "probability_better_than_base": 0.4857142857142857,
+          "probability_better_than_base_ci95": [
+            0.3904761904761905,
+            0.580952380952381
+          ]
+        }
+      }
+    },
+    "restitution_expert": {
+      "direction": {
+        "matched_units": 232,
+        "mean_soft_adherence_delta": {
+          "count": 232,
+          "mean_soft_adherence_delta": 0.003007815761865888,
+          "mean_soft_adherence_delta_ci95": [
+            -0.059353016680968346,
+            0.06614535244200583
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 232,
+          "probability_better_than_base": 0.4870689655172414,
+          "probability_better_than_base_ci95": [
+            0.42661637931034485,
+            0.5517241379310345
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 110,
+        "mean_soft_adherence_delta": {
+          "count": 110,
+          "mean_soft_adherence_delta": -0.041899617610354406,
+          "mean_soft_adherence_delta_ci95": [
+            -0.10950471978428908,
+            0.029197865659344176
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 110,
+          "probability_better_than_base": 0.45454545454545453,
+          "probability_better_than_base_ci95": [
+            0.36340909090909096,
+            0.5454545454545454
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 110,
+        "mean_soft_adherence_delta": {
+          "count": 110,
+          "mean_soft_adherence_delta": 0.05671776436331555,
+          "mean_soft_adherence_delta_ci95": [
+            -0.013111244118103382,
+            0.1260415095807403
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 110,
+          "probability_better_than_base": 0.5818181818181818,
+          "probability_better_than_base_ci95": [
+            0.4909090909090909,
+            0.6727272727272727
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 111,
+        "mean_soft_adherence_delta": {
+          "count": 111,
+          "mean_soft_adherence_delta": -0.0004158694571422271,
+          "mean_soft_adherence_delta_ci95": [
+            -0.066209912455024,
+            0.0652517426794958
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 111,
+          "probability_better_than_base": 0.5405405405405406,
+          "probability_better_than_base_ci95": [
+            0.45022522522522523,
+            0.6396396396396397
+          ]
+        }
+      }
+    },
+    "router": {
+      "direction": {
+        "matched_units": 166,
+        "mean_soft_adherence_delta": {
+          "count": 166,
+          "mean_soft_adherence_delta": -0.059300684975287524,
+          "mean_soft_adherence_delta_ci95": [
+            -0.1378670342489491,
+            0.01767760590243855
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 166,
+          "probability_better_than_base": 0.4397590361445783,
+          "probability_better_than_base_ci95": [
+            0.3674698795180723,
+            0.5120481927710844
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 65,
+        "mean_soft_adherence_delta": {
+          "count": 65,
+          "mean_soft_adherence_delta": 0.018752234030823853,
+          "mean_soft_adherence_delta_ci95": [
+            -0.08607168352551095,
+            0.12813127996102922
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 65,
+          "probability_better_than_base": 0.4461538461538462,
+          "probability_better_than_base_ci95": [
+            0.3384615384615385,
+            0.5542307692307672
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 66,
+        "mean_soft_adherence_delta": {
+          "count": 66,
+          "mean_soft_adherence_delta": -0.0561693170129788,
+          "mean_soft_adherence_delta_ci95": [
+            -0.15288479639931865,
+            0.04667140257837423
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 66,
+          "probability_better_than_base": 0.3787878787878788,
+          "probability_better_than_base_ci95": [
+            0.25757575757575757,
+            0.5
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 66,
+        "mean_soft_adherence_delta": {
+          "count": 66,
+          "mean_soft_adherence_delta": -0.015347098303135567,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09555859114203762,
+            0.06143478627591238
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 66,
+          "probability_better_than_base": 0.5,
+          "probability_better_than_base_ci95": [
+            0.3787878787878788,
+            0.6212121212121212
+          ]
+        }
+      }
+    },
+    "task_arithmetic": {
+      "direction": {
+        "matched_units": 150,
+        "mean_soft_adherence_delta": {
+          "count": 150,
+          "mean_soft_adherence_delta": 0.0297469991792959,
+          "mean_soft_adherence_delta_ci95": [
+            -0.04766423062479745,
+            0.11202254818335591
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 150,
+          "probability_better_than_base": 0.4666666666666667,
+          "probability_better_than_base_ci95": [
+            0.38666666666666666,
+            0.5466666666666666
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 59,
+        "mean_soft_adherence_delta": {
+          "count": 59,
+          "mean_soft_adherence_delta": -0.02067187989747093,
+          "mean_soft_adherence_delta_ci95": [
+            -0.09378879513321271,
+            0.06123878040255563
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 59,
+          "probability_better_than_base": 0.4915254237288136,
+          "probability_better_than_base_ci95": [
+            0.3728813559322034,
+            0.6271186440677966
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 57,
+        "mean_soft_adherence_delta": {
+          "count": 57,
+          "mean_soft_adherence_delta": 0.017770788457973665,
+          "mean_soft_adherence_delta_ci95": [
+            -0.07224175140876975,
+            0.11220382003378514
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 57,
+          "probability_better_than_base": 0.47368421052631576,
+          "probability_better_than_base_ci95": [
+            0.3508771929824561,
+            0.5964912280701754
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 52,
+        "mean_soft_adherence_delta": {
+          "count": 52,
+          "mean_soft_adherence_delta": 0.07033267654360523,
+          "mean_soft_adherence_delta_ci95": [
+            -0.018420720646039394,
+            0.1564457033426586
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 52,
+          "probability_better_than_base": 0.5769230769230769,
+          "probability_better_than_base_ci95": [
+            0.4423076923076923,
+            0.7115384615384616
+          ]
+        }
+      }
+    },
+    "ties": {
+      "direction": {
+        "matched_units": 225,
+        "mean_soft_adherence_delta": {
+          "count": 225,
+          "mean_soft_adherence_delta": -0.0004729897104336262,
+          "mean_soft_adherence_delta_ci95": [
+            -0.061309111900677546,
+            0.059116003267527674
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 225,
+          "probability_better_than_base": 0.49777777777777776,
+          "probability_better_than_base_ci95": [
+            0.43555555555555553,
+            0.5688888888888889
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 106,
+        "mean_soft_adherence_delta": {
+          "count": 106,
+          "mean_soft_adherence_delta": 0.017803211123208196,
+          "mean_soft_adherence_delta_ci95": [
+            -0.052427752606882115,
+            0.08951801353267225
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 106,
+          "probability_better_than_base": 0.5188679245283019,
+          "probability_better_than_base_ci95": [
+            0.42452830188679247,
+            0.6132075471698113
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 106,
+        "mean_soft_adherence_delta": {
+          "count": 106,
+          "mean_soft_adherence_delta": 0.0645340994256711,
+          "mean_soft_adherence_delta_ci95": [
+            -0.01307799852015857,
+            0.14478285940748278
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 106,
+          "probability_better_than_base": 0.5660377358490566,
+          "probability_better_than_base_ci95": [
+            0.4716981132075472,
+            0.660377358490566
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 100,
+        "mean_soft_adherence_delta": {
+          "count": 100,
+          "mean_soft_adherence_delta": 0.024281208885526154,
+          "mean_soft_adherence_delta_ci95": [
+            -0.040370553919958474,
+            0.09079652787210668
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 100,
+          "probability_better_than_base": 0.55,
+          "probability_better_than_base_ci95": [
+            0.45,
+            0.65
+          ]
+        }
+      }
+    },
+    "ziplora_force_friction": {
+      "direction": {
+        "matched_units": 226,
+        "mean_soft_adherence_delta": {
+          "count": 226,
+          "mean_soft_adherence_delta": 0.03515689883305497,
+          "mean_soft_adherence_delta_ci95": [
+            -0.03418043115373422,
+            0.10585159674219796
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 226,
+          "probability_better_than_base": 0.5530973451327433,
+          "probability_better_than_base_ci95": [
+            0.4910398230088496,
+            0.6194690265486725
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 108,
+        "mean_soft_adherence_delta": {
+          "count": 108,
+          "mean_soft_adherence_delta": 0.0076047691348071,
+          "mean_soft_adherence_delta_ci95": [
+            -0.06406302277892137,
+            0.07952522375757691
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 108,
+          "probability_better_than_base": 0.5185185185185185,
+          "probability_better_than_base_ci95": [
+            0.42592592592592593,
+            0.6018518518518519
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 107,
+        "mean_soft_adherence_delta": {
+          "count": 107,
+          "mean_soft_adherence_delta": 0.016889782032627365,
+          "mean_soft_adherence_delta_ci95": [
+            -0.06403089138238847,
+            0.0992197878287105
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 107,
+          "probability_better_than_base": 0.4672897196261682,
+          "probability_better_than_base_ci95": [
+            0.37383177570093457,
+            0.5607476635514018
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 102,
+        "mean_soft_adherence_delta": {
+          "count": 102,
+          "mean_soft_adherence_delta": 0.0002349009128140028,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0639416427011804,
+            0.06667802250654117
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 102,
+          "probability_better_than_base": 0.4803921568627451,
+          "probability_better_than_base_ci95": [
+            0.38235294117647056,
+            0.5882352941176471
+          ]
+        }
+      }
+    },
+    "ziplora_plus_restitution": {
+      "direction": {
+        "matched_units": 224,
+        "mean_soft_adherence_delta": {
+          "count": 224,
+          "mean_soft_adherence_delta": -0.007175955683539306,
+          "mean_soft_adherence_delta_ci95": [
+            -0.0715994263979462,
+            0.05677260989434623
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 224,
+          "probability_better_than_base": 0.5044642857142857,
+          "probability_better_than_base_ci95": [
+            0.4375,
+            0.5669642857142857
+          ]
+        }
+      },
+      "force": {
+        "matched_units": 107,
+        "mean_soft_adherence_delta": {
+          "count": 107,
+          "mean_soft_adherence_delta": -0.04049897361550903,
+          "mean_soft_adherence_delta_ci95": [
+            -0.1160802506400524,
+            0.03318908062541218
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 107,
+          "probability_better_than_base": 0.45794392523364486,
+          "probability_better_than_base_ci95": [
+            0.3644859813084112,
+            0.5514018691588785
+          ]
+        }
+      },
+      "friction": {
+        "matched_units": 106,
+        "mean_soft_adherence_delta": {
+          "count": 106,
+          "mean_soft_adherence_delta": 0.029785151531663005,
+          "mean_soft_adherence_delta_ci95": [
+            -0.05248097614839261,
+            0.11464820591033639
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 106,
+          "probability_better_than_base": 0.4811320754716981,
+          "probability_better_than_base_ci95": [
+            0.3867924528301887,
+            0.5754716981132075
+          ]
+        }
+      },
+      "restitution": {
+        "matched_units": 107,
+        "mean_soft_adherence_delta": {
+          "count": 107,
+          "mean_soft_adherence_delta": 0.016669667024535706,
+          "mean_soft_adherence_delta_ci95": [
+            -0.043920063354213,
+            0.07318891356351745
+          ]
+        },
+        "probability_better_than_base": {
+          "matched_units": 107,
+          "probability_better_than_base": 0.4953271028037383,
+          "probability_better_than_base_ci95": [
+            0.40186915887850466,
+            0.5887850467289719
+          ]
+        }
+      }
+    }
+  },
+  "per_video": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/generated_physics_unified/per_video.jsonl",
+  "schema_version": 1,
+  "seed_replicas": 8
+}

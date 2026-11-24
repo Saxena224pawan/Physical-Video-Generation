@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "design_principle": "Each adapter represents a controllable physical property, not a scenario name.",
+  "categories": [
+    {
+      "id": "restitution",
+      "display_name": "Restitution / bounciness",
+      "source_scenarios": ["ball_drop_v2", "ball_drop_v3", "ball_wall_collision", "pool_table_force"],
+      "property_fields": ["object_data.restitution"],
+      "conditioning_bands": {"low": [0.0, 0.3], "high": [0.7, 1.0]},
+      "primary_evaluation": ["contact-before-rebound", "rebound-height ratio", "post-impact velocity ratio"],
+      "local_status": "available_from_ball_drop_v2"
+    },
+    {
+      "id": "friction",
+      "display_name": "Friction / sliding resistance",
+      "source_scenarios": ["friction_slide_flat_v2", "pool_table_force"],
+      "property_fields": ["object_data.friction"],
+      "conditioning_bands": {"low": [0.0, 0.3], "high": [0.7, 1.0]},
+      "primary_evaluation": ["deceleration", "stopping distance", "motion direction"],
+      "local_status": "data_pending"
+    },
+    {
+      "id": "force",
+      "display_name": "Applied force",
+      "source_scenarios": ["friction_slide_flat_force_v3", "jenga_force", "pool_table_force"],
+      "property_fields": ["forces.magnitude", "forces.direction"],
+      "conditioning_bands": {"magnitude": ["low", "high"], "direction": ["left", "right", "forward", "backward"]},
+      "primary_evaluation": ["motion-direction agreement", "onset after force application", "relative displacement"],
+      "local_status": "data_pending"
+    },
+    {
+      "id": "deformation",
+      "display_name": "Material deformation",
+      "source_scenarios": ["ball_drop_soft_v4", "cube_deform_soft_v2_noeff"],
+      "property_fields": ["object_data.spring_elastic_stiffness", "object_data.neo_hookean_mu"],
+      "conditioning_bands": {"soft": ["low stiffness"], "stiff": ["high stiffness"]},
+      "primary_evaluation": ["impact deformation", "shape recovery", "object permanence"],
+      "local_status": "data_pending"
+    }
+  ],
+  "excluded_as_adapter_categories": {
+    "gravity": "Held constant in the selected simulations; it is not a varying control label.",
+    "collision": "A scenario/event, not a physical property; evaluate it under restitution or force."
+  }
+}

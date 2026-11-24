@@ -1,0 +1,96 @@
+# Python environments, caches, editor and local service state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.conda/
+.fiftyone*/
+.vscode/
+.idea/
+.DS_Store
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+.netrc
+.pypirc
+*.pem
+*.key
+/secrets/
+
+# Source datasets, extracted samples and trained adapters stay on the HPC.
+/data/
+/adapters/
+/adapters_properties/
+/adapters_smoke/
+/models/
+/lora_composition_study/data/
+/lora_composition_study/adapters/
+/lora_composition_study/adapters_osrm/
+/lora_composition_study/runs/
+
+# V-JEPA runtime artifacts; source code and documentation remain visible.
+/lora_composition_study/vjepa_physics_v1/checkpoints/
+/lora_composition_study/vjepa_physics_v1/manifests/
+/lora_composition_study/vjepa_physics_v1/provenance/
+/lora_composition_study/vjepa_physics_v1/scores/
+/lora_composition_study/vjepa_physics_v1/reports/
+
+# Large media, weights, arrays, archives and databases
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.sqlite
+*.sqlite3
+*.db
+
+# Slurm/process logs
+logs/
+slurm_logs/
+*.log
+slurm-*.out
+
+# Legacy generated outputs: retain top-level written reports only.
+/results/*
+!/results/*report*.md
+!/results/*report*.pdf
+!/results/*results*.pdf
+!/results/physics_evaluation_method.pdf
+
+# LaTeX build products; keep editable sources and named final report PDFs.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+**/docs/**/main.pdf
+
+# Intentionally NOT ignored:
+# lora_composition_study/docs/**/data/ and **/evidence/ contain the small
+# report snapshots required to inspect the documented experiment results.

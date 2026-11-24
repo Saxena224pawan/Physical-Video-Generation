@@ -1,0 +1,32 @@
+{
+  "baseline_id": "wan22_t2v_a14b_evaluation_v3_multiseed",
+  "status": "frozen",
+  "base_id": "wan22_t2v_a14b",
+  "control_cells": 32,
+  "seed_replicas": 8,
+  "render_tasks": 256,
+  "methods_per_task": 11,
+  "expected_renders": 2816,
+  "video_contract": {
+    "frames": 97,
+    "fps": 12,
+    "height": 256,
+    "width": 448,
+    "inference_steps": 20,
+    "guidance_scale": 5.0,
+    "shared_seed_scheme": "861000 + seed_index"
+  },
+  "test_manifest": "video_physical/lora_composition_study/data/composition_v1/manifests/test.jsonl",
+  "test_manifest_sha256": "1a43ada0dde17b0f55344dfe163deaa59c22d65e8d465c85d038a2ef70da125d",
+  "renders": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/renders",
+  "tracker_report": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/generated_physics/report.json",
+  "tracker_report_sha256": "48c3039ae8c5673fb9f46e98b4c8844f69760e03431e9c91260fad71adae5ff0",
+  "tracker_per_video": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/generated_physics/per_video.jsonl",
+  "tracker_per_video_sha256": "712341968ef42b35d2029f06938ec48b4b6651e67756e689cad4088ba055cccd",
+  "primary_comparator": "base",
+  "prohibited_uses": [
+    "Do not tune a new method on tracker outcomes from this frozen test suite.",
+    "Do not overwrite existing renders, tracker records, prompts, or seeds.",
+    "Do not use failed V-JEPA world-model energy to rank videos."
+  ]
+}

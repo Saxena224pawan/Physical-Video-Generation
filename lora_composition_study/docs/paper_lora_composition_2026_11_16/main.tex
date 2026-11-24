@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,graphicx,float}
+\usepackage[table]{xcolor}
+\usepackage{natbib}
+\usepackage{caption,subcaption}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Physics LoRA Composition Study}\fancyhead[R]{\small Evidence snapshot: 16 November 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,leftmargin=1.5em}
+\captionsetup{font=small,labelfont=bf}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,backgroundcolor=\color{gray!5}}
+\newcommand{\study}{\texttt{video\_physical/lora\_composition\_study}}
+\newcommand{\soft}{\operatorname{Soft}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\audit}[1]{\begin{quote}\small\textbf{Evidence qualification.} #1\end{quote}}
+\title{Composing Physics-Specific LoRA Adapters for Video Generation:\\An Audited Experimental Study on PhyCo Pool-Table Dynamics}
+\author{Project technical report\\\small Prepared from archived training, generation, and evaluation artifacts}
+\date{16 November 2026\\\small Version 1.0; reproducible LaTeX and Overleaf source release}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can independently trained physical-property adapters be composed into a video generator that obeys several physical controls? We examine this question using PhyCo pool-table simulations and Wan video diffusion models. The main experiment trains force, friction, and restitution rank-16 adapters on the same 800 real simulation clips, reserves 192 validation and 384 test scenes, and compares 15 conditions on 32 control combinations and eight shared seeds. The resulting 3,840 generated videos are evaluated using an image-space ball tracker and controlled high/low property contrasts. We cover the original 11-condition benchmark and four recent additions: rank-preserving CAT, shared-subspace KnOTS-style TIES, its DARE variant, and a second expert-training branch labelled OSRM. The recent branch completes all nine merge candidates and 256 renders per added method. Training losses decrease substantially, but none of the 56 saved paired property/direction intervals establishes a positive improvement over Base Wan. A report-only seed-cluster sensitivity analysis yields five nominally positive intervals, demonstrating dependence on the uncertainty model with only eight seeds. Apparent advantages coexist with changes in trackability, and denoising loss does not establish generated-video physics. A code-and-log audit further finds that the OSRM-labelled branch's orthogonality penalty was zero throughout training; its videos therefore constitute a retrained-expert control, not evidence for effective OSRM. We also document older gravity/bounce and four-property pilots, the earlier 1.3B study, invalidated evaluation artifacts, and a V-JEPA evaluator whose real-video calibration failed. The report supplies configurations, selected settings, figures, statistical definitions, provenance, limitations, and a reproducibility procedure.
+\end{abstract}
+\vspace{2mm}
+\textbf{Status of this document.} A paper-style technical report of completed project runs, not a peer-reviewed publication. No author identity, affiliation, human ratings, or unmeasured result is invented. The frozen A14B v3 suite is the common baseline. Tables are generated from saved artifacts; implementation deviations are disclosed alongside the corresponding method.
+
+\clearpage
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\clearpage
+
+\section{Research question, rationale, and evidence boundary}
+Modern video generators can produce convincing appearance without reliably making motion respond to physical instructions. A ball may move in an unintended direction, retain speed on a nominally rough table, or fail to exhibit the requested change in rebound. Our thesis question is whether one can learn reusable physical-property updates separately and combine those updates at inference time.
+
+The reusable unit is a LoRA adapter \citep{hu2021lora}. For a frozen layer weight $W_0$, an expert learns a low-rank update
+\begin{equation}
+W_i=W_0+\Delta W_i,\qquad \Delta W_i=s_iB_iA_i,
+\quad A_i\in\mathbb R^{r\times d_{\rm in}},\quad B_i\in\mathbb R^{d_{\rm out}\times r},
+\end{equation}
+with $s_i=\alpha_i/r_i=1$ in the independent experts ($r_i=\alpha_i=16$). A runtime composition uses $W_0+\sum_i w_i\Delta W_i$; a materialized composition serializes a new adapter. Separate training permits reuse and controlled comparisons, but does not guarantee that an adapter learns only the property named in its caption.
+
+The intended questions are: (i) do individual experts improve their corresponding physical response; (ii) do arithmetic, selection, sign-aware merging, pair fusion, or routing preserve several responses together; (iii) do shared-subspace and merge-aware-training variants improve on the frozen baseline; and (iv) can a separately learned latent world model provide a validated additional evaluator? Our evidence supports descriptions of optimization and generated motion, with considerable uncertainty about general physical improvement.
+
+Three distinctions govern interpretation. First, a reduction in a loss evaluated on noised real reference clips is an optimization diagnostic. Second, a response measured in generated MP4s is a behavioral diagnostic. Third, final physical plausibility, semantics, and temporal coherence require a validated assessment protocol, ideally blinded native-video ratings. These are separate outcomes. There is no completed human study in the audited artifacts.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/workflow.pdf}
+\caption{Completed study and evidence flow. ``24 dev cells'' refers to the actual tuning subset drawn from the 192 validation scenes. The generated-video experiment covers all 32 control cells, using one representative held-out scene's caption per cell and eight seeds.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Scientific background and relation to previous work}
+\subsection{Physical video control and the chosen dataset}
+\begin{sloppypar}
+PhyCo introduces physically parameterized simulation data, pixel-aligned control maps, ControlNet-based adaptation, and a VLM-guided optimization stage \citep{narayanan2026phyco}. We reuse a local PhyCo-Sim scenario as a source of RGB clips and physical metadata. The experiments here train text-conditioned LoRAs and assess motion with a custom tracker. They do not reproduce PhyCo's full ControlNet architecture, reward optimization, or published evaluation protocol. Likewise, PhysCtrl's simulated materials and trajectory-driven conditioning \citep{wang2025physctrl} motivate the broader topic but are not the source of the present frozen composition benchmark.
+\end{sloppypar}
+
+\subsection{Composition families}
+Task arithmetic combines updates from a common initialization \citep{ilharco2023arithmetic}. LoRAHub selects combinations from a library using a small downstream dataset \citep{huang2023lorahub}. TIES removes small updates, resolves sign conflicts, and merges aligned entries \citep{yadav2023ties}; DARE randomly drops and rescales updates \citep{yu2024dare}. ZipLoRA optimizes a pair of personalization LoRAs to retain both source concepts \citep{shah2023ziplora}. LoRA Soups motivates exact concatenation of low-rank factors \citep{prabhakar2024soups}. KnOTS aligns LoRA updates through a shared SVD representation before merging \citep{stoica2024knots}. OSRM constrains LoRA subspaces to improve mergeability \citep{zhang2025osrm}.
+
+These papers motivate the tracks; they do not validate this project's adaptations to video diffusion. Our scalar Zip-style factor interpolation, bounded LoRAHub grid, two-sided shared-basis KnOTS approximation, deterministic physics router, and sequential OSRM-style regularizer differ from the full published procedures. Section~\ref{sec:methods} states the executable algorithms, and Section~\ref{sec:audit} records a substantive failure of the OSRM implementation.
+
+\section{Experimental chronology: which results belong together}
+\label{sec:chronology}
+The project evolved through several experiments. They use different datasets, bases, prompts, or evaluation rules and must not be pooled as interchangeable observations.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{.16\linewidth}p{.34\linewidth}p{.41\linewidth}}
+\toprule Stage & Executed design & Interpretation \\
+\midrule
+Gravity/bounce pilot & Local ball-drop pilot; final saved adapters use 16 clips per action and 100 steps. & Eight held-out Base/LoRA pairs have unvalidated Qwen ratings; the initial 200+200+200 preparation goal is not the realized training sample count. \\
+Four-property pilot & Force, friction, restitution, deformation: 200 clips and 1,000 steps per adapter; eight prompts; four addition rules. & Different source scenarios; demonstrates a difficult cross-scenario composition pilot. No deformation claim is transferred to pool-table data. \\
+Pool-table 1.3B & Same 800/192/384 composition split; three 1,500-step experts; method selection and 32-cell v2 diagnostics. & Historical optimization and denoising diagnostics; actual checkpoint is Wan 2.1 1.3B despite directory alias. \\
+A14B v1/v2 & Eleven conditions, 32 prompts, one seed per prompt; v1 adapter-state failure; repaired v2 diagnostic. & v1 equal MSEs are invalid as an adapter comparison. v2 is retained as a historical diagnostic. \\
+A14B v3 & Eleven conditions, 32 cells, eight shared seeds: 2,816 videos. & Frozen generated-video benchmark; common baseline for later methods. \\
+A14B v4 & CAT, two KnOTS-style variants, OSRM-labelled branch: 1,024 additional videos. & Unified report combines all 15 methods and 3,840 tracker records. \\
+V-JEPA side study & Frozen encoder plus PhyCo control predictor; 384 real test clips. & Calibration failed; generated-video reranking is unsupported. \\
+\bottomrule
+\end{tabular}
+\caption{Evidence map. Historical stages are included for completeness but not substituted for the matched A14B v3/v4 benchmark.}
+\end{table}
+
+\section{Dataset construction and frozen splits}
+\label{sec:data}
+\subsection{Source, schema, and scope}
+The composition study uses only the \texttt{pool\_table\_force} scenario. The source clips are simulator-generated RGB footage; ``real-video'' in the calibration protocol distinguishes this source footage from Wan-generated videos, not from synthetic imagery. Its immutable local source archives are:
+\begin{lstlisting}
+/home/vault/v123be/v123be36/phyco_kubric/pool_table_force/2025-09-26.tar.gz
+/home/vault/v123be/v123be36/phyco_kubric/pool_table_force/2025-09-27.tar.gz
+\end{lstlisting}
+The world-model archive index records 11,199 and 3,800 usable samples, respectively: 14,999 source simulations. Each sample retains the identifier \texttt{pool\_table\_force:<date>:<uuid>}. Required source files include \texttt{rgba.mp4}, \texttt{metadata.json}, \texttt{animation\_data.pkl}, and the available segmentation/depth outputs. The LoRA trainer consumes RGB and a caption. Simulator trajectories are reserved for auditing, and segmentation is not an input to these adapters.
+
+\texttt{prepare\_pool\_table.py} reads the applied force magnitude/vector, table friction, and table restitution. Cardinal direction is computed from world-vector angle: right for $[-45^\circ,45^\circ)$, up for $[45^\circ,135^\circ)$, left for $[135^\circ,225^\circ)$, and down otherwise. This is the prompt-facing convention; the tracker uses image coordinates with upward displacement negative in $y$. Camera geometry can make the two conventions diverge, a limitation discussed below.
+
+Each continuous property receives a low band (at or below its first quartile) or a high band (at or above its third quartile). Samples in middle bands for any of the three properties are excluded from the composition selection pool. This creates $2^3\times4=32$ joint cells. Deformation is \texttt{NA}; no restitution-plus-deformation data are synthesized.
+
+\audit{The preparation code computes quartile cutoffs on the scanned source population before splitting. This is a descriptive use of held-out control values, not training-only threshold estimation. The existing manifests are frozen, so the report discloses this transductive preprocessing rather than claiming strict train-only band construction. Continuous training normalization in the separate V-JEPA experiment is train-only.}
+
+\subsection{Deterministic selection and nuisance balance}
+Samples are ranked using SHA-256 of \texttt{composition\_v1:<sample\_id>} within each cell. The next six samples populate validation, the next twelve test, and training is allocated from the remainder. The target training allocation is 25 clips per cell; insufficient cells are filled from surplus in others by a deterministic rule. The realized training range is 18--26 clips per cell. Validation has exactly six and test exactly twelve per cell.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrr}
+\toprule Split & Clips & Joint cells & Clips/cell & Role \\
+\midrule Training & 800 & 32 & 18--26 & Expert updates \\
+Validation & 192 & 32 & 6 & Available tuning pool \\
+Tuning subset & 24 & 24 & 1 & Actual method selection \\
+Held-out real test & 384 & 32 & 12 & Frozen audit population \\
+Generated benchmark & 256/method & 32 & 8 seeds & Caption/control response \\
+\bottomrule
+\end{tabular}
+\caption{Realized counts. The tuning subset is contained in validation. The generated suite uses 32 representative captions, not 384 distinct test-scene reconstructions.}
+\label{tab:splits}
+\end{table}
+
+The three experts use the \emph{same 800 RGB clips} with different captions. They are independent parameter updates from the same base, rather than disjoint datasets of separate scenes. Omitting nuisance properties from a caption encourages a property-specific objective but does not remove their visual effects. Thus force, friction, and restitution may remain entangled in each expert.
+
+Example captions preserve the code's wording: force, ``A pool ball is pushed with high force toward the down.''; friction, ``A pool ball moves on a table with high friction.''; restitution, ``A pool ball collides with high restitution.'' The full composition caption names force band, direction, friction band, and restitution band. Only bands, not calibrated numerical controls, condition the generator.
+
+In the frozen training manifest, force ranges from 80.706 to 449.823 (source units), friction from 0.2000005 to 0.2999884, and restitution from 0.5000531 to 0.5999821. These are overall extrema across both retained bands, not the quartile thresholds or a uniform continuous training distribution. The narrow restitution range makes strong visual contrast especially challenging.
+
+\subsection{Video timing and decode gate}
+The current conversion uniformly samples 97 frame indices,
+\begin{equation}
+j_i=\operatorname{round}\left(\frac{i(N-1)}{96}\right),\qquad i=0,\ldots,96,
+\end{equation}
+from a source with $N\ge97$ frames, and writes them at 12 fps. Stored clips retain source spatial dimensions; model inputs are resized to $448\times256$. The frame timestamps span $96/12=8$ seconds; the encoded 97-frame duration is approximately 8.083 seconds. The choice satisfies the Wan $4k+1$ frame convention.
+
+Earlier pilot preparation used 98 stored frames at 12 fps. That historical convention must not be attributed to the pool-table composition runs. Both are retiming procedures, not fresh simulations at 12 Hz. Absolute physical time, velocities, and coefficients cannot be inferred from presentation timing alone. Our current comparisons use shared retiming and relative motion responses.
+
+Before the repaired training chain, all 800 training MP4s passed the 97-frame decode preflight. The trainer checks the preflight record's frame count, file size and modification timestamp; decoding allows three bounded retries. In the unified generated-video records, all 3,840 entries contain 97 decoded frames at 12 fps. The source paths and split manifests are included by hash in the report's provenance.
+
+\section{Base models and expert training}
+\label{sec:train}
+\subsection{Checkpoint identity and placement}
+The main base is the local Diffusers checkpoint at
+\begin{lstlisting}
+/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers
+\end{lstlisting}
+Its model index specifies \texttt{WanPipeline}, two Wan transformers, a UMT5 text encoder, a Wan VAE, UniPC scheduling, and \texttt{boundary\_ratio=0.875}. Wan 2.2's dual-expert design motivates explicit audit of which transformer receives updates \citep{wan2025repository}. Our trainer attaches LoRA only to \texttt{pipe.transformer}; it does not train \texttt{transformer\_2}. Training and validation directly call the first transformer over sampled timesteps, whereas rendering uses the pipeline's dual-transformer schedule. This is a meaningful train/inference mismatch and prevents describing these runs as full two-expert A14B adaptation.
+
+The small-model project identifier is \texttt{wan22\_1\_3b}, but its base directory resolves to \path{Wan2.1-T2V-1.3B-Diffusers}. Saved expert metadata confirms that resolved path. Accordingly, the scientific label here is \emph{Wan 2.1 1.3B}, retaining the project identifier only to locate artifacts. Adapters and results are kept within each base family.
+
+\subsection{Executed optimization configuration}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lp{.63\linewidth}}
+\toprule Component & Executed configuration \\
+\midrule Experts & Force, friction, restitution; same 800 clips, property-specific captions \\
+Frozen modules & Base transformer weights, VAE, text encoder; only LoRA tensors updated \\
+LoRA & Rank 16, alpha 16, no bias; \texttt{to\_q}, \texttt{to\_k}, \texttt{to\_v}, \texttt{to\_out.0}; matched attention projection suffixes \\
+Inputs & 97 frames, 12-fps convention, RGB resized to $448\times256$ \\
+Optimizer & PyTorch AdamW; learning rate $10^{-4}$; default $(\beta_1,\beta_2)=(0.9,0.999)$, $\epsilon=10^{-8}$, weight decay 0.01 in the inspected code \\
+Batch/schedule & One clip per update; no gradient accumulation; 1,500 steps; fixed learning rate; no early stopping or validation checkpoint selection \\
+Data order & Deterministic manifest order with cycling; 800 clips once and first 700 again \\
+Randomness & Training CLI seed 42; Python and Torch seeded; nondeterministic kernels remain possible \\
+Precision/memory & bf16 pipeline; loss in float32; transformer gradient checkpointing; VAE/text encoder moved to GPU for encoding and returned to CPU \\
+Checkpoint & End-of-run adapter; current writer validates SafeTensors before atomic publication \\
+\bottomrule
+\end{tabular}
+\caption{Configuration shared by the current pool-table independent training runs. The current environment and code snapshot support unspecified optimizer defaults; a historical per-job environment lock was not recovered.}
+\label{tab:config}
+\end{table}
+
+For clip $x$ and caption $c$, the frozen VAE gives a sampled latent $z$. Per-channel mean and standard deviation normalize $z$. The trainer samples Gaussian noise $\eta$ and a discrete timestep $t$, calls the loaded scheduler's \texttt{add\_noise}, and minimizes
+\begin{equation}
+\mathcal L_{\rm denoise}=\operatorname{MSE}\left(f_{\theta_0+\Delta\theta}(z_t,t,c),\eta-z\right).
+\label{eq:loss}
+\end{equation}
+This is the project's implemented flow-target objective. The checkpoint scheduler is configured for flow prediction. The current code is a minimal adaptation trainer, not an independently validated reproduction of an official Wan training recipe. No control-map network, simulator coordinate input, or VLM reward is used here.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/training.pdf}
+\caption{Raw log-derived training losses smoothed with a 50-step moving mean. The OSRM-labelled branch shows denoising loss; its logged overlap penalty is zero at every step. Curves establish optimization behavior, not physical quality.}
+\label{fig:training}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small\input{tables/training.tex}
+\caption{First and last 100-step denoising means, calculated from saved logs. Percentage decrease is relative to the first mean. Each run contains 1,500 steps.}
+\label{tab:training}
+\end{table}
+
+\section{Composition algorithms actually executed}
+\label{sec:methods}
+\subsection{Common validation objective and constraints}
+The selector reads the immutable validation manifest and chooses the first distinct control cells until 24 rows have been collected. It does not use all 192 validation scenes. Static method parameters minimize reference-video denoising MSE on this subset; the LoRAHub/CAT search adds $0.01\lVert w\rVert_1$. Candidate densities, basis ranks, dropout, and route temperature never use generated test tracker scores within these selectors.
+
+Weights are nonnegative and normalized by $w_i\leftarrow w_i/\sqrt{\sum_jw_j^2}$ when the norm is nonzero. The code normalizes each nonzero candidate to norm exactly one, rather than searching the whole unit ball with an independent global scale. This distinction matters: unit-L2 weights can increase total adapter magnitude through an L1 sum greater than one.
+
+Validation cache noise is seeded per clip ($910000+i$), and timesteps follow $(7919i)\bmod1000$. However, the preceding VAE posterior sample is not explicitly seeded by the selection entrypoint. Separately submitted grid candidates can therefore see different sampled latents. Their stored MSEs describe each run's selection objective; they should not be interpreted as a perfectly noise-controlled cross-method ranking. A shared, seeded latent cache is a priority for a stronger rerun.
+
+\subsection{Runtime arithmetic and deterministic routing}
+\textbf{Task arithmetic.} All pool-table benchmark captions explicitly name the three properties, so all three are relevant in these cells and receive $w_i=1/\sqrt3$. The runtime is the sum of effective updates, not the product of averaged factors.
+
+\textbf{Physics router.} The structured metadata supplies which experts are relevant. For active expert $i$, a high control receives priority $q_i=1.25$, otherwise $q_i=0.75$. The route is
+\begin{equation}
+u_i=\exp(q_i/T),\qquad w_i=u_i/\sqrt{\sum_j u_j^2}.
+\end{equation}
+Temperatures $\{0.5,1,2\}$ are evaluated, and the selected value is 0.5. The render code explicitly uses 0.5. This is a deterministic metadata-conditioned static router, not a learned text parser, per-layer gate, or differentiable timestep controller. With all three controls specified, every surface expert is eligible; a higher control merely raises that expert's relative weight.
+
+\subsection{LoRAHub-style coefficient selection}
+The executed grid enumerates $w_i^{\rm raw}\in\{0,0.5,1\}$ for three experts, discards the all-zero vector, and L2-normalizes each vector. There are 26 raw candidates, with some duplicates after normalization. The search selects a \emph{single global} vector using
+\begin{equation}
+J(w)=\overline{\mathcal L}_{\rm val}(w)+0.01\sum_i w_i.
+\end{equation}
+Although the original plan allowed property-family-specific weights, the saved experiment uses one vector across all cells. In both base families, the winner is $(1,0,0)$: the force expert alone. Thus this result is a sparse expert selection rather than successful three-skill composition. The ``dynamic'' term in the original LoRAHub paper's title must not be confused with per-frame routing in this implementation.
+
+\subsection{Dense TIES and DARE+TIES}
+For each layer, the implementation first forms each dense update $D_i=B_iA_i$ in float32. It retains entries at or above the magnitude of the $\lfloor\rho|D_i|\rfloor$-th largest entry. Ties at the threshold can retain slightly more than the nominal density. It elects $s=\operatorname{sign}(\sum_iD_i)$ and averages the nonzero entries whose sign agrees with $s$, using a denominator clamped to at least one.
+
+DARE additionally multiplies the trimmed update by a Bernoulli keep mask and rescales survivors by $1/(1-p)$ with $p=0.2$ and merge seed 42. In this code the dropout is applied \emph{after trimming}; this order is an implementation choice. Only density $\rho\in\{0.25,0.5,0.75\}$ is tuned, not dropout. The merged dense layer is refactorized using a full reduced SVD and truncated to rank 16. Final serialization packs contiguous tensors.
+
+\subsection{Zip-style pair interpolation and addition of restitution}
+For the force/friction pair, the actual candidates interpolate \emph{LoRA factors} with scalar masks:
+\begin{equation}
+A'=aA_F+(1-a)A_\mu,\qquad B'=aB_F+(1-a)B_\mu,
+\quad a\in\{0.25,0.5,0.75\}.
+\end{equation}
+The product $B'A'$ includes cross terms $a(1-a)B_FA_\mu$ and $a(1-a)B_\mu A_F$. Consequently it differs from the weighted dense-update sum. The selected pair uses $a=0.75$. The stored \texttt{overlap\_weight=0.01} is metadata; the current caller performs no learned source-preservation or overlap-suppression optimization. This is a scalar Zip-inspired baseline, not a faithful ZipLoRA reproduction.
+
+The three-property variant loads this pair and the independent restitution adapter simultaneously. It searches raw restitution scale $\{0.25,0.5,0.75,1\}$ relative to pair scale 1, then L2-normalizes. A14B selects $(w_{F\mu},w_e)=(0.894427,0.447214)$. This is pair-plus-expert runtime composition; it does not create a separately optimized three-way ZipLoRA adapter.
+
+\subsection{CAT / LoRA-Soup-style exact concatenation}
+For nonnegative weights,
+\begin{equation}
+A_{\rm cat}=\begin{bmatrix}\sqrt{w_F}A_F\\\sqrt{w_\mu}A_\mu\\\sqrt{w_e}A_e\end{bmatrix},\qquad
+B_{\rm cat}=\begin{bmatrix}\sqrt{w_F}B_F&\sqrt{w_\mu}B_\mu&\sqrt{w_e}B_e\end{bmatrix}
+\end{equation}
+represent $B_{\rm cat}A_{\rm cat}=\sum_iw_iB_iA_i$ before output-precision rounding. The result is stored as rank 48 without SVD compression; inactive experts still contribute zero-padded factor slots. The coefficient search uses the same bounded grid and L1 penalty as LoRAHub. The winner again is $(1,0,0)$, so the serialized rank-48 object has effective rank at most 16. Small numerical differences in rendering or tracking do not establish independent skill-composition gains over the force expert.
+
+\subsection{KnOTS-style two-sided shared-subspace merging}
+For each layer, the implementation computes dense updates $D_i$, then obtains a shared left basis from the SVD of $[D_F\ D_\mu\ D_e]$ and a shared right basis from the SVD of $[D_F^\top\ D_\mu^\top\ D_e^\top]^\top$. With the first $k$ basis vectors $U,V$, the core updates are $C_i=U^\top D_iV$. TIES, optionally with DARE, operates on the cores; the dense merged update is $U C_{\rm merged}V^\top$. A further SVD returns rank-16 factors.
+
+This is a two-sided truncated shared-core adaptation of the alignment idea, rather than a claim to reproduce the original KnOTS task-specific SVD coordinates. Selection searches $k\in\{16,32,48\}$ and $\rho\in\{0.25,0.5,0.75\}$, producing nine candidates. DARE uses the same fixed 0.2 dropout. Full dense SVDs are computed on CPU from CPU-loaded factors; requesting two GPUs does not distribute these factorizations. The large joint matrices, repeated once per layer and candidate, explain long CPU-heavy merge stages.
+
+\subsection{OSRM-labelled training branch and interpretation}
+The intended sequential branch trains force first, friction relative to frozen force, and restitution relative to frozen force/friction. Its intended additional objective is
+\begin{equation}
+\mathcal L=\mathcal L_{\rm denoise}+0.05\frac1M\sum_{\ell,j}
+\left(\frac{\langle D_\ell,D^{\rm ref}_{\ell,j}\rangle_F}
+{\lVert D_\ell\rVert_F\lVert D^{\rm ref}_{\ell,j}\rVert_F+\eps}\right)^2.
+\end{equation}
+The resulting experts are fused with the same nine-candidate KnOTS-style grid. However, the actual friction and restitution logs show $\mathcal L_{\rm orth}=0$ for all 1,500 steps. An audited key-lookup mismatch explains this (Section~\ref{sec:audit}). Therefore we retain the artifact label \texttt{osrm\_knots\_ties} for reproducibility and call it \emph{OSRM-labelled KnOTS} in figures. Scientifically it is a separately trained-expert-plus-KnOTS condition with an ineffective intended regularizer. Any difference from the independent-expert KnOTS branch cannot be causally credited to orthogonality.
+
+\begin{table}[ht]
+\centering\small\input{tables/selected.tex}
+\caption{Saved A14B selections. MSE is the reference-video validation objective; separately sampled VAE latents weaken exact comparisons across selector jobs. The retained object for CAT is rank 48; other materialized merged adapters are rank 16.}
+\label{tab:selected}
+\end{table}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/grid.pdf}
+\caption{All nine validation losses for each shared-subspace grid. Darker/brighter appearance is panel-specific; values are printed explicitly. These are validation objectives, not generated-video physics scores.}
+\label{fig:grid}
+\end{figure}
+
+\section{Matched generation and automated physics evaluation}
+\label{sec:evaluation}
+\subsection{Frozen rendering design}
+The test manifest contains 384 simulations, but the renderer selects the first occurrence of each joint cell, yielding 32 representative captions and control labels. It does not condition generation on a test RGB frame or require a scene-level reconstruction. Every cell receives eight shared seeds, $861000,\ldots,861007$. A freshly initialized random generator reuses the same seed across methods and across high/low cells within each replica, enabling controlled comparisons.
+
+All main videos use 97 frames, 12 fps, $448\times256$ resolution, 20 inference steps, classifier-free guidance 5.0, bf16 model weights, and CPU offloading for A14B. The pipeline explicitly disables LoRA for Base and enables the selected adapter set for non-base methods. V3 contains eleven conditions ($2,816$ MP4s); v4 adds four ($1,024$ MP4s). The unified evaluator reads immutable v3 tracker records and tracks the v4 MP4s with the same implementation. Each method has exactly 256 records.
+
+The new renderer uses one Slurm array element per seed, loading A14B once and rendering all 32 cells. Each task requests two A40 GPUs to obtain approximately 120 GB host RAM under the cluster's GPU-linked memory policy; computation is not a two-GPU distributed inference job. Actual array concurrency is also constrained by project GPU quota. The older v3 array used one task per cell/seed and produced all eleven methods after each model load.
+
+\subsection{Tracking and scorable denominators}
+The \texttt{hough\_motion\_v1} tracker combines Hough-circle candidates with compact frame-difference blobs. A dynamic-programming path trades off candidate confidence, displacement smoothness, and missing detections. Static circles receive higher cost when they lack motion support, but can still be chosen. Gaps up to three frames are linearly interpolated; longer gaps remain missing.
+
+A trajectory is scorable if interpolated coverage is at least 0.70 and at least eight valid velocity samples exist. Let $p_t=(x_t,y_t)$ and $v_t=p_{t+1}-p_t$. Displacement is measured between first/last observed positions and normalized by image diagonal. Initial and final speed are medians over the first and final thirds of valid speed samples. Track coverage in our result tables refers to the interpolated feature coverage, which can exceed raw detection coverage.
+
+Unscorable videos are kept in the records and counts, but excluded from property averages. The result denominator is therefore method-dependent. High track coverage establishes that the algorithm finds a sustained candidate, not that the candidate is the correct ball or that the generated motion obeys physics.
+
+\subsection{Direction, force, friction, and restitution proxies}
+For requested screen-direction unit vector $d$, direction cosine is
+\begin{equation}
+c_d=\frac{(p_{\rm last}-p_{\rm first})\cdot d}{\lVert p_{\rm last}-p_{\rm first}\rVert+\eps}.
+\end{equation}
+Hard direction compliance is $\mathbb 1[c_d>0.5]$ (within 60 degrees). Soft direction adherence is $(c_d+1)/2$. Net displacement can change sign after a genuine rebound, so this proxy is imperfect for the \emph{initial} applied force direction. The hard direction chance rate is not automatically 50\%: it depends on the distribution of angles; 0.50 is a neutral cosine-based \emph{soft} score.
+
+High/low property pairs match seed, direction, and the other two property bands. For force, the expected response is larger displacement under high force. For friction, it is larger final-to-initial speed retention under low friction. For restitution, it is larger post/pre reversal-speed ratio under high restitution. The rebound detector chooses the strongest local velocity reversal using offsets of two frames; it does not verify wall contact or estimate the contact normal.
+
+For a pair let $a$ be the feature expected to be larger and $b$ its counterpart. The hard expected-effect rate averages $\mathbb1[a>b]$; the continuous response score is
+\begin{equation}
+\soft(a,b)=\frac{a}{a+b+10^{-8}}.
+\label{eq:soft}
+\end{equation}
+For $a=b>0$, this is approximately 0.5; doubling the expected response gives approximately $2/3$; reversed response gives a value below 0.5. When both are zero the formula returns zero, not 0.5. It is a bounded response share, not a calibrated probability, a measured coefficient, or a physical accuracy percentage. At most 128 high/low pairs exist per property ($16$ nuisance cells times eight seeds); missing tracks/rebound features reduce this count.
+
+For example, if low-force displacement is 0.10 image diagonals and high-force displacement is 0.20, force adherence is $0.20/(0.20+0.10)=0.667$. If low-friction speed retention is 0.8 and high-friction retention is 0.4, friction adherence is also 0.667. These illustrative values explain the formula; they are not measurements from a selected video.
+
+The evaluator also stores trusted simulator motion from \texttt{animation\_data.pkl} for audit. Its three-dimensional trajectories and generated image tracks are not registered to a common camera/object coordinate system, and they are not used to compute the reported response scores. A reversal-speed ratio cannot be identified with the physical coefficient of restitution without contact geometry and a normal-velocity measurement.
+
+\subsection{Paired comparisons and uncertainty}
+Saved intervals use 2,000 nonparametric bootstrap resamples, percentile limits at 2.5\% and 97.5\%, and NumPy generator seed 20261018. Within each property, the paired comparison first intersects scorable method and Base units, then computes
+\begin{equation}
+\Delta_{m,p}=\frac1{|I_{m,p}|}\sum_{u\in I_{m,p}}\left[\soft_{m,p,u}-\soft_{{\rm Base},p,u}\right].
+\end{equation}
+For direction the matched unit is a complete cell/seed; for each property it is a matched high/low nuisance-cell/seed pair. The saved ``probability better than base'' is the fraction of positive observed unit differences, not a posterior probability of superiority. All tests are exploratory: no multiplicity adjustment or preregistered primary endpoint was implemented.
+
+Cell scores sharing a seed or a generated clip are dependent. The saved bootstrap treats matched units as exchangeable, so its nominal coverage should be interpreted cautiously. For this report we additionally resample the eight shared-seed clusters 10,000 times, keeping all matched units within a selected seed and weighting by their counts. This sensitivity analysis is saved in \texttt{data/seed\_cluster\_sensitivity.json}. Eight clusters remain few; neither procedure establishes population-level generalization to unseen simulators, scenes, or model families.
+
+\section{Main A14B results: earlier and recent methods together}
+\label{sec:results}
+\subsection{Completed inventory and optimization outcome}
+All 15 conditions have 256 videos and tracker records with 97 decoded frames at 12 fps. The recent OSRM-labelled grid has nine completed candidates, both missing 0.75-density cells having succeeded on retries. DARE+KnOTS and OSRM-labelled rendering each completed eight seed tasks. Unified evaluation job 5000265 completed successfully in 12 minutes 13 seconds.
+
+The independent A14B experts' first-to-last 100-step denoising means decrease from 2.2769 to 0.3013 (force), 2.1324 to 0.3077 (friction), and 2.1209 to 0.3267 (restitution). These results demonstrate fit to the implemented training objective. They do not identify which adapter improves its named physical parameter.
+
+\subsection{Absolute response and coverage}
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4pt}\input{tables/main_results.tex}
+\caption{Unified A14B generated-video results. Each method has 256 videos. Direction is hard compliance among scorable nonzero-direction tracks. Force/friction/restitution are soft response shares, not accuracies. ``OSRM-labelled'' carries the zero-regularizer qualification. Values are rounded only for display.}
+\label{tab:main}
+\end{table}
+
+Base has mean coverage 0.938 and 237 scorable videos. Task arithmetic's direction compliance is numerically highest (0.399), but it leaves only 163 videos scorable and coverage falls to 0.740. Its apparent restitution advantage (0.564) is therefore conditioned on a substantially smaller population. The router similarly reduces coverage to 0.815 and 186 scorable videos. Neither supports a general improvement claim.
+
+The restitution expert has nearly complete coverage (0.998) and 256 scorable videos, yet its restitution soft response is only 0.508. TIES achieves relatively balanced response values (force 0.523, friction 0.504, restitution 0.515) and coverage 0.986. This makes it a useful descriptive reference, but does not establish superiority under paired uncertainty.
+
+Among the recent additions, CAT gives force/friction/restitution scores 0.470/0.500/0.440. Its selected coefficient vector is the force-only vertex, explaining its close behavior to the force expert and LoRAHub selection. KnOTS-style TIES gives 0.455/0.497/0.470 despite high coverage (0.991); alignment alone has not yielded the intended compositional benefit here. KnOTS-style DARE+TIES gives 0.516/0.482/0.543, with restitution a promising point estimate. OSRM-labelled KnOTS gives 0.495/0.522/0.477 and coverage 0.992, but its regularizer failure precludes an OSRM mechanism claim.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.87\linewidth]{figures/metric_heatmap.pdf}
+\caption{Continuous soft scores for all methods, including soft direction rather than the hard direction rate in Table~\ref{tab:main}. A neutral positive response pair is near 0.50. Values can appear favorable on different scorable subsets; compare paired intervals and coverage as well.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/coverage.pdf}
+\caption{Tracker coverage changes materially with composition. The dashed line marks Base. A method that generates less trackable outputs can leave a selected subset with deceptively high response scores. Coverage is reported as a companion outcome, not a physical success score.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Matched differences and confidence intervals}
+\begin{table}[ht]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}\resizebox{\linewidth}{!}{\input{tables/paired_results.tex}}
+\caption{Paired soft-score difference against Base with saved 95\% bootstrap interval. Direction uses soft direction adherence. Each row/property can have a different matched denominator; exact counts accompany the CSV and JSON. Zero means no average matched difference.}
+\label{tab:paired}
+\end{table}
+
+No saved paired interval among 14 alternatives times four outcomes has a lower bound above zero. For KnOTS-style DARE+TIES, the restitution difference is $+0.052$ with interval $[-0.011,+0.120]$. For OSRM-labelled KnOTS, the friction difference is $+0.074$ with interval $[-0.011,+0.156]$. For TIES, friction is $+0.065$ with interval $[-0.013,+0.145]$. These are possible directions for follow-up, not confirmed gains.
+
+The LoRAHub restitution difference is $-0.058$, interval $[-0.117,-0.0003]$, a nominally negative unadjusted result near the boundary. It should not be singled out as a robust discovery from 56 exploratory comparisons. The CAT, LoRAHub, and force-only outcomes are also strongly related by their selected weights, so they are not three independent confirmations.
+
+The additional shared-seed cluster sensitivity gives five nominally positive intervals: friction for the restitution expert $[0.002,0.120]$, TIES $[0.005,0.133]$, DARE+TIES $[0.008,0.130]$, and OSRM-labelled KnOTS $[0.012,0.136]$; and restitution for KnOTS-style DARE+TIES $[0.023,0.086]$. The paired means are unchanged. Two nominally negative restitution intervals also appear (force expert and LoRAHub). These intervals resample the eight observed seeds and can be narrower when within-seed effects offset each other. They expose statistical sensitivity, rather than overriding the saved analysis or proving a general gain. No correction for 56 comparisons, external confirmation, or validated physical annotation supports a stronger claim.
+
+Marginal differences of method averages need not equal the paired differences in Table~\ref{tab:paired}: the latter use the Base/method intersection and, for a property, require both high and low clips. The saved hard-rate denominators and the report's compact feature records permit independent reconstruction of these exclusions.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/paired_ci.pdf}
+\caption{Saved paired 95\% intervals against Base. Blue denotes the original alternatives and orange the recent additions. None establishes a positive improvement. These are exploratory matched-unit intervals; cluster sensitivity and multiplicity limitations are discussed in the text.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Qualitative comparison without score-based selection}
+The fixed example requests high force, high friction, high restitution, and downwards motion. Base and KnOTS-style DARE+TIES show green felt, whereas TIES and the OSRM-labelled branch produce grey tables; the latter also introduces multiple balls. The TIES row changes ball appearance and shows a duplicated/blurred object around frame 72. These observations demonstrate that adapter changes affect scene and identity as well as nominal physics. They are qualitative observations of one fixed case, not estimated failure rates. Full-video inspection and identity-aware annotation are needed to decide whether a tracker follows the intended object.
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/filmstrip.pdf}
+\caption{Deterministically selected example: first frozen control cell at seed 00, with frames 0, 24, 48, 72, and 96. Rows compare Base, TIES, KnOTS-style DARE+TIES, and OSRM-labelled KnOTS. The case is selected by manifest order, not favorable tracker scores. A filmstrip shows scene/appearance differences but does not substitute for temporal playback or human assessment. Complete case identity and conditions are in \texttt{data/qualitative\_case.json}.}
+\label{fig:filmstrip}
+\end{figure}
+
+\section{Earlier runs and why their numbers are not the final endpoint}
+\label{sec:history}
+\subsection{Gravity/bounce pilot}
+The saved \texttt{adapters/gravity/run.json} and \texttt{adapters/bounce/run.json} each specify rank 16, learning rate $10^{-4}$, 100 steps, and 16 samples. A separate smoke adapter used one step. This differs from the earlier data-preparation aspiration of 200 gravity, 200 bounce, and 200 evaluator scenes. Training metadata, rather than a planning checklist, determines the realized experiment.
+
+The archived fine-grained pilot rates four held-out pairs for each action using Qwen2.5-VL over twelve ordered sampled frames and a blinded A/B comparison. Base wins 3 of 4 gravity pairs and 2 of 4 bounce pairs; LoRA wins 1 of 4 and 2 of 4 respectively. Across eight pairs, Base wins five and LoRA three. The mean pre-contact trajectory rating is 2.75 for gravity Base versus 2.50 for its LoRA, and 2.75 for bounce Base versus 2.00 for its LoRA. Ratings are on a 1--5 scale.
+
+These small, uncalibrated automated outcomes give no evidence of action-LoRA improvement. The original report also records inconsistencies between single-video and pairwise VLM judgments. We retain the numbers as pilot diagnostics and do not use them as a learned reward or human-study substitute.
+
+\subsection{Legacy four-property addition pilot}
+The property adapters use 200 clips each and 1,000 steps. Source scenarios differ: restitution uses rigid ball drops, friction uses flat sliding, force uses forced sliding, and deformation uses soft ball drops. The training preparation excludes IDs in a separate property benchmark. This setup mixes scenario/appearance changes with nominal physical specialization, motivating the later common pool-table dataset.
+
+Eight prompts cover low/high restitution, low/high friction, left/right force, and soft/stiff deformation. In adapter order $(e,\mu,F,D)$, simple addition uses $(1,1,1,1)$; normalized addition $(0.5,0.5,0.5,0.5)$; the parameterized condition normalizes $(1,0.5,0.75,1.25)$ to unit L2 norm. The last vector is manually specified, not optimized on validation. Seeds are $190000+$prompt index; the render script uses 97 frames at 12 fps, $448\times256$, 20 steps, and CFG 5.0.
+
+\begin{table}[ht]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}\input{tables/historical_vlm.tex}
+\caption{Archived A40 four-property pilot: unvalidated Qwen individual means across eight videos per method (1--5 scale). These values come from \texttt{composition\_addition\_autoeval\_a40.jsonl}; they are not included in the A14B tracker benchmark.}
+\end{table}
+
+All-one ratings for simple and normalized addition are evidence of a weak pilot and/or an insensitive judge, not a calibrated measurement of equal physical quality. Unlike the later composition dataset, this pilot has no shared scenario in which all four controls are jointly simulated. It cannot justify a multi-property deformation claim.
+
+\subsection{1.3B optimization and single-seed denoising diagnostics}
+The three pool-table 1.3B experts each complete 1,500 updates on the common 800 clips. Their mean losses decrease by approximately 82.5\%, 82.5\%, and 84.1\% (force, friction, restitution; Table~\ref{tab:training}). The v2 historical comparison checks 352 MP4s ($32\times11$) without recorded frame/metadata failures for each of the 1.3B and A14B families.
+
+\begin{table}[ht]
+\centering\small\input{tables/early_mse.tex}
+\caption{Historical v2 test reference-video denoising MSE (lower is better on that objective), using 32 representative cells. These are not generated-video tracker outcomes; comparisons across bases are not calibrated. LoRAHub selects the force-only vector and therefore matches its expert diagnostic.}
+\label{tab:early}
+\end{table}
+
+The earlier A14B v1 diagnostic reports exactly 4.416802 for every one of the eleven methods. That artifact is invalid for comparing adapters: disabling LoRA for Base persisted into later conditions. The repaired implementation explicitly re-enables adapters before setting weights; v2 then distinguishes them (Table~\ref{tab:early}). Equal v1 numbers do not indicate physically equivalent videos.
+
+In the v2 generated-motion audit, each cell had its own seed ($760000+$cell index), so high/low property pairs did not share noise. V3 fixes this by sharing one seed across all cells in each replica. V2 hard direction compliance for Base is 0.355 and for TIES 0.438 on 32 videos; the larger v3 suite does not preserve a clear TIES advantage. This illustrates why the 256-video matched protocol supersedes small single-seed point estimates.
+
+\section{V-JEPA physics evaluator: completed training, failed calibration}
+\label{sec:vjepa}
+The side experiment uses the official generic V-JEPA 2 ViT-L/16 encoder at 256 pixels \citep{assran2025vjepa}, not the robot-trained action-conditioned predictor. A new PhyCo control-conditioned predictor is trained on frozen features. Its archive-derived split contains 14,423 training clips, 192 development clips, and 384 test clips; the composition validation/test IDs are excluded from its training population.
+
+Each 97-frame clip supplies a 16-frame 4-fps window, four context frames and twelve predicted states. A six-layer, 1,024-hidden-dimension, 16-head causal transformer predicts a $4\times4$ spatial latent grid. Controls encode horizontal and vertical impulse on the first predicted transition and persistent friction/restitution, normalized on training controls only. The objective equally weights teacher-forced and autoregressive cosine-feature losses. Saved training configuration: batch 8, accumulation 4 (effective batch 32), AdamW $2\times10^{-4}$, weight decay 0.05, 1,000-step warmup, 50,000-step maximum, validation every 1,000 updates, patience five. Training stopped at step 18,000; the selected checkpoint is step 13,000 with development rollout energy 0.025818 and combined objective 0.025483.
+
+The locked real-video gate requires positive correct-versus-counterfactual energy margin with 95\% lower bound above zero and a correct-control win-rate lower bound above 0.5 for each property. Actual results on 384 held-out clips are:
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule Counterfactual & Win rate & 95\% interval & Mean energy margin \\
+\midrule Force magnitude & 0.5052 & [0.4557, 0.5573] & $-3.60\times10^{-7}$ \\
+Opposite direction & 0.5052 & [0.4557, 0.5573] & $-4.82\times10^{-7}$ \\
+Friction band & 0.5130 & [0.4635, 0.5625] & $+1.42\times10^{-7}$ \\
+Restitution band & 0.5313 & [0.4818, 0.5833] & $+6.67\times10^{-7}$ \\
+Shuffled controls & 0.5026 & [0.4531, 0.5521] & $+2.44\times10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\caption{Failed real-video world-model calibration. Each margin's interval includes zero, and each win-rate lower bound is below 0.5.}
+\end{table}
+
+The learned energy is not sufficiently sensitive to the requested controls on real data. No generated-video world-model score or best-of-four reranking improvement is therefore claimed. A low rollout training/development loss alone does not validate the evaluator. This failed gate remains a useful negative result and must be preserved in the thesis record.
+
+\section{Audit findings, limitations, and threats to validity}
+\label{sec:audit}
+\subsection{Confirmed defects and naming errors}
+\textbf{OSRM regularization is inactive.} Exported adapter keys look like \path{transformer.blocks.0.attn1.to_q.lora_A.weight}. The regularizer creates a search needle by removing \texttt{.weight} but retaining the leading \texttt{transformer.}. Actual \path{pipe.transformer.named_parameters()} names look like \path{blocks.0.attn1.to_q.lora_A.default.weight}. The lookup therefore skips the reference and falls through to a zero scalar when no parameters match. Both regularized runs log zero penalties at every step. A tiny CPU-only Wan/PEFT reproduction with aligned all-one updates returns zero instead of the expected squared cosine of one. This confirms an implementation failure rather than successful orthogonality. Fixing and retraining is future experimental work; the present frozen results remain unchanged.
+
+\textbf{Base naming and fingerprints.} The small-model alias points to Wan 2.1. Saved training fingerprints hash \texttt{model\_index.json}; the shared contract hashes selected configuration files with their relative paths. Neither is a hash of every base weight shard, and the two schemes yield different hashes for the same model directory. The compatibility function compares adapter keys, shapes, rank, and learning rate, but does not fully enforce recorded base identity or alpha equivalence. Base separation is supported by directories and run metadata, not a complete cryptographic base-checkpoint equality proof. Adapter SafeTensors and relevant manifests are SHA-256 hashed in this report.
+
+\textbf{Adapter-state bug.} The v1 equal-MSE evaluation is invalidated as described above. Subsequent renderers explicitly restore adapter enablement. The repaired state handling is necessary but does not by itself validate all model-selection assumptions.
+
+\subsection{Study-design limitations}
+\begin{enumerate}
+\item \textbf{First-transformer-only A14B training.} The second noise expert remains frozen, while validation calls the first expert over all sampled timesteps. A future study should align training/selection with the generation schedule and document adapter loading into each transformer.
+\item \textbf{Uncontrolled selection latent sampling.} Per-video Gaussian noise is fixed but VAE samples differ across selector jobs. Shared cache fingerprints and seeded posterior sampling are required for exact candidate matching.
+\item \textbf{Limited tuning and test coverage.} Actual selection uses 24 of 32 validation cells, while generation uses all 32. Only one representative scene caption per cell is used; 256 videos are eight seeds over those captions, not 256 independent real test scenes.
+\item \textbf{Shared-data specialization.} Every expert sees the same clips. Caption omission does not isolate the causal property; changing a caption can alter appearance or motion beyond the intended control.
+\item \textbf{Method fidelity.} Zip-style factor interpolation lacks the paper's learned masks; OSRM failed; KnOTS uses a two-sided approximation; LoRAHub/CAT use coarse global search. Conclusions refer to these implementations, not the limits of the cited methods.
+\item \textbf{No continuous physical calibration.} Only quartile-based low/high bands are generated. Retiming, unknown camera transformations, and unvalidated contact inference rule out estimates of force, friction coefficient, or restitution coefficient from these metrics.
+\item \textbf{Missingness and tracker bias.} Circle/blob tracking may follow pockets, camera-induced motion, shadows, or the wrong object. Interpolation raises coverage. Scorable-subset metrics can favor methods with severe unscorable failures, as arithmetic illustrates.
+\item \textbf{Statistical uncertainty.} Multiple related cells share seeds/clips; only eight seeds are available. No held-out external dataset, multiplicity correction, or independent confirmation run establishes general superiority.
+\item \textbf{Historical reproducibility.} Current source and installed versions were captured at report build; historical software locks and base shard revisions are incomplete. Execution timestamps and final artifacts are more reliable than old planning/status prose.
+\end{enumerate}
+
+\subsection{Why prior timeouts occurred}
+The 15-hour OSRM grid task at basis 16/density 0.75 timed out; basis 48/density 0.75 was manually cancelled near 13 hours, followed by cancellation of the first retry. An earlier diagnosis attributing the delay to validation caching was not justified by the sparse logs. Added flushed progress messages showed 24/24 videos cached within approximately 25 minutes, followed by the expensive dense CPU SVD merge. The new 23-hour retries completed in 8:31:41 and 10:12:31. Density 0.75 itself is not proven to be a pathological case; basis 32/density 0.75 completed earlier. Hardware, thread scheduling, memory bandwidth, and dense factorization costs can vary.
+
+Logs now record each video's decode/cache completion, merge start, and per-video validation loss. Merge-internal per-layer progress, reusable bases/caches, and factor-aware algebra would improve observability and efficiency. Two GPUs were requested for host-memory entitlement; this does not double SVD throughput.
+
+\section{Interpretation and a defensible next experiment}
+The completed benchmark shows that independent LoRAs can optimize their reference denoising objective and be loaded, combined, materialized, and rendered in a reproducible common-seed suite. It does not yet establish a reliably controllable multi-property video model. The strongest-looking estimates vary by property, the useful sparse selectors collapse to a single expert, and several compositions trade away trackability. The OSRM-labelled results cannot test the intended regularization hypothesis.
+
+A scientifically useful next phase should first correct the inactive penalty and assert a nonempty match count and nonzero penalty for aligned test updates. A14B training should distinguish the two noise experts, with model selection following the same timestep boundary as inference. A shared frozen cache should register manifest hashes, preprocessing, sampled latents, noise, captions, and selected timesteps. These corrections define a new version and require new results; they should not overwrite v3/v4.
+
+Next, establish tracker correctness on a small manually annotated calibration set with object identity, contact events, camera-motion handling, and initial-motion direction. Evaluate both a fixed common-scorable subset and explicit failure rates, alongside the existing reported subsets. Declare one primary response outcome and one coverage tolerance before any additional generation. Increase genuinely independent scenes/prompts and seeds, use appropriate clustered intervals, and reserve a new untouched confirmation subset because the current benchmark has informed method development.
+
+Finally, conduct the planned blinded native-video study with three raters, physical preference, semantics, temporal coherence, and ``cannot judge''. A human study should record sampling, exclusions, agreement, and uncertainty. The failed V-JEPA predictor should undergo a separate control-sensitivity ablation before it is permitted to rank generated videos. Improvements on the metric used to choose a candidate are not independent evidence of improved physics.
+
+\section{Conclusion}
+Across 15 A14B conditions and 3,840 matched generated videos, the study provides an auditable account of training, composition, generation, and physics-response diagnostics. The recent KnOTS, DARE, CAT, and separately retrained expert branches extend the frozen benchmark successfully at the systems level. Their saved paired intervals do not establish physical improvement over Base. Reporting the zero-penalty OSRM implementation, sparse selector collapse, tracker coverage shifts, invalid early diagnostic, and failed learned-evaluator calibration is essential to interpreting the experiment honestly and designing its next version.
+
+\clearpage
+\appendix
+\section{Reproducibility package and paths}
+\label{app:reproduce}
+This project contains \texttt{main.tex}, \texttt{references.bib}, generated tables/figures, compact feature records, the complete unified metric report, selected settings, training configurations, Slurm accounting, a hash manifest, and \texttt{build\_report.py}. The package is suitable for Overleaf's \emph{New Project $\rightarrow$ Upload Project} workflow. Set \texttt{main.tex} as the main document and choose pdfLaTeX with BibTeX. No custom class, paid package, external font, shell-escape, or local absolute image path is required.
+
+\textbf{Build the paper from bundled tables and figures:}
+\begin{lstlisting}
+pdflatex -interaction=nonstopmode main.tex
+bibtex main
+pdflatex -interaction=nonstopmode main.tex
+pdflatex -interaction=nonstopmode main.tex
+# Alternatively: tectonic main.tex
+\end{lstlisting}
+\textbf{Regenerate data-derived figures/tables on the project filesystem:}
+\begin{lstlisting}
+cd /home/hpc/v123be/v123be36
+.conda/envs/sceneweaver_runtime/bin/python \
+ video_physical/lora_composition_study/docs/paper_lora_composition_2026_11_16/build_report.py
+\end{lstlisting}
+The builder reads experiments and writes only report artifacts. It checks ID disjointness, 256 records per method, all recorded 97-frame/12-fps metadata, referenced file existence, and exact paired-mean reconstruction. It does not launch models or submit jobs. Rebuilding numerical snapshots requires the local experiments; compiling the included LaTeX does not.
+
+\subsection{Training and selection command contract}
+The following records the executed CLI shape for independent A14B force training. It is a reproducibility recipe, not a request to overwrite the frozen output. On a reproduction copy, change the output root and retain the unchanged manifests, decoder gate, and checkpoint identity. The independent friction and restitution calls replace \texttt{force} in the split and expert manifest while starting again from the same base, not the force checkpoint.
+\begin{lstlisting}
+python -m video_physical.wan_lora_train \
+ --split force --base-id wan22_t2v_a14b \
+ --manifest video_physical/lora_composition_study/data/composition_v1/manifests/expert_force.jsonl \
+ --preflight-report video_physical/lora_composition_study/data/composition_v1/preflight/train_800_97f.json \
+ --output-root <reproduction_adapter_root> \
+ --model-dir /home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers \
+ --memory-reduced --steps 1500 --rank 16 \
+ --height 256 --width 448 --lr 0.0001 --seed 42
+\end{lstlisting}
+For a single independent-expert KnOTS-style grid candidate, use the same validated adapter root and a new output location:
+\begin{lstlisting}
+python -m video_physical.lora_composition_study.run_composition_method \
+ --method knots_ties --base-id wan22_t2v_a14b \
+ --adapter-root <reproduction_adapter_root> --validation-limit 24 \
+ --knots-basis-ranks 16 --knots-densities 0.25 \
+ --output <new_grid_root>/basis_16_density_0.25
+\end{lstlisting}
+Repeat for the Cartesian product of three basis ranks and three densities, then use \path{select_knots_grid} with \texttt{--expected 9}, \texttt{--grid-root}, and a new final \texttt{--output}. Candidate output directories must be distinct. Set \texttt{--method} to \path{knots_dare_ties} for the fixed-dropout variant. Other executed selector values are \texttt{lorahub}, \texttt{ties}, \texttt{dare\_ties}, \texttt{ziplora}, \texttt{router}, and \texttt{cat\_soup}; their actual spaces are defined in Section~\ref{sec:methods}. Selection reads the validation manifest internally.
+
+The current render entrypoint maps method names to fixed adapter paths in \texttt{METHOD\_ADAPTERS}. A reproduction must update that registry in an isolated copy to its newly trained/selected artifacts and use a new evaluation ID. It is not sufficient to train to a new directory while leaving that registry pointed at the old adapter. Render one task per \texttt{--seed-index 0} through \texttt{7}, with \texttt{--seed-replicas 8}. The frozen benchmark's archived rendering can be located using the path table below; no new rendering is required to audit this paper's numbers.
+
+\begin{lstlisting}
+python -m video_physical.lora_composition_study.render_new_method_v4 \
+ --method knots_ties --evaluation-id <new_evaluation_id> \
+ --seed-index 0 --seed-replicas 8
+# After all four added methods have 256 MP4s, with a verified v3 comparator:
+python -m video_physical.lora_composition_study.evaluate_v4_unified \
+ --evaluation-id <new_evaluation_id> --seed-replicas 8 \
+ --output <new_tracker_output>
+\end{lstlisting}
+The OSRM-labelled branch is not offered as a valid regularization recipe until its parameter matching is fixed and tested. The preparation algorithm is documented for recovery, but \texttt{--extract} can rewrite dataset manifests: reuse the frozen split files rather than regenerating them when comparing against the existing benchmark.
+
+\begin{longtable}{p{.26\linewidth}p{.68\linewidth}}
+\toprule Purpose & Path relative to project home \\
+\midrule\endhead
+Frozen splits & \path{video_physical/lora_composition_study/data/composition_v1/manifests/{train,validation,test}.jsonl} \\
+Expert captions & \path{video_physical/lora_composition_study/data/composition_v1/manifests/expert_{force,friction,restitution}.jsonl} \\
+Converted RGB & \path{video_physical/lora_composition_study/data/composition_v1/clips_12fps/{train,validation,test}/} \\
+Independent adapters & \path{video_physical/lora_composition_study/adapters/<base_id>/<expert>/} \\
+Second training branch & \path{video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/<expert>/} \\
+Selected compositions & \path{video_physical/lora_composition_study/runs/wan22_t2v_a14b/<method>/method_summary.json} \\
+Frozen v3 video suite & \path{video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/renders/} \\
+Recent v4 video suite & \path{video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/renders/} \\
+Unified evaluation & \path{video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/generated_physics_unified/} \\
+V-JEPA calibration & \path{video_physical/lora_composition_study/vjepa_physics_v1/scores/real_calibration_report.json} \\
+Report evidence & \path{data/provenance.json}, \path{data/metric_records.jsonl}, \path{data/results.csv}, \path{data/paired_results.csv} \\
+\bottomrule
+\end{longtable}
+
+\section{Hard property response rates and denominators}
+\begin{center}\small\input{tables/hard_rates.tex}\end{center}
+\noindent Each $n$ is the number of comparable low/high pairs, at most 128. These conditional hard rates are useful to inspect sign consistency, but should not replace soft effect size or missingness reporting. A hard success only states that a measured proxy is larger under the expected prompt condition; it does not establish accurate numerical physics.
+
+\section{Recent job accounting and dependency graph}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llr}
+\toprule Job & Purpose & Successful elapsed time \\
+\midrule
+5010268\_2 & Retry: OSRM-labelled basis 16, density .75 & 8:31:41 \\
+5010269\_8 & Retry: OSRM-labelled basis 48, density .75 & 10:12:31 \\
+5000246 & Select best of all nine OSRM-labelled candidates & 0:00:27 \\
+4992729\_0--7 & DARE+KnOTS seed render array & 1:59:53--2:17:48 \\
+5000247\_0--7 & OSRM-labelled seed render array & 1:58:28--2:12:17 \\
+5000265 & Unified 15-method tracker report & 0:12:13 \\
+\bottomrule
+\end{tabular}
+\caption{Final successful tasks. Cancelled and timed-out predecessors are not treated as completed experiments or erased from the provenance. Exact timestamps and element records are in \texttt{data/slurm\_accounting.txt}.}
+\end{table}
+
+Both missing-cell retries feed selector 5000246 using \texttt{afterok}. Its completion releases the OSRM rendering array; the DARE and OSRM arrays jointly release unified evaluation 5000265. Completed grid cells are reused without overwriting. A running task's wall-time extension was denied by cluster permissions, leading to the explicit retry chain. The 23-hour requests were allocation ceilings; successful elapsed times were shorter.
+
+\section{Provenance and reproducibility limitations}
+The report's \texttt{data/provenance.json} records SHA-256 for the unified report/records, frozen split and expert manifests, adapter tensors, run metadata, optimization logs, selected method summaries, and critical code. It also captures package versions at report generation: PyTorch 2.10.0, Diffusers 0.36.0, Transformers 4.57.6, PEFT 0.18.1, SafeTensors 0.7.0, NumPy 1.26.4, and OpenCV 4.10.0.84. These describe the inspected environment, not proof of the exact version used by every historical job. The bibliography identifies primary scientific sources separately from local experimental evidence.
+
+To avoid selecting attractive qualitative examples, Figure~\ref{fig:filmstrip} always uses the first frozen cell and seed 00. Figures and tables are regenerated from raw logs or saved record-level features. Counterfactual equations and illustrative numerical examples are explanatory, not added measurements. The compact record snapshot permits independent metric reconstruction without shipping model weights, original archives, or generated videos into Overleaf.
+
+\section{Scientific self-review}
+\begin{longtable}{p{.34\linewidth}p{.60\linewidth}}
+\toprule Reproduction question & What this report provides / what remains missing \\
+\midrule\endhead
+Which data and which held-out population? & Exact archive paths, stable sample IDs, manifests and hashes; actual 800/192/384 splits; 24-cell tuning subset; 32 representative test captions. Full source licensing/revision evidence still depends on the external release record. \\
+Can I recreate captions and expert objectives? & Preparation code, caption templates, source fields, training objective, target modules, rank, alpha, optimizer, steps, and sample ordering. The completed historical run environment is not fully locked. \\
+Are paper-method names exact reproductions? & No: scalar Zip-style interpolation, bounded LoRAHub grid, two-sided KnOTS approximation, and failed OSRM regularization are identified explicitly. \\
+Can I regenerate the numerical paper? & Bundled report JSON, compact features, CSVs and builder reconstruct tables and figures. Retraining and rerendering require local datasets/checkpoints and cluster resources. \\
+Do the results establish better physics? & No positive saved paired interval; tracker contact/identity are unvalidated; coverage shifts and shared-seed dependence remain. The report states these constraints near the numerical claims. \\
+Are all requested scientific endpoints measured? & Generated-motion proxies and denoising diagnostics exist. Human physical preference, semantic fidelity and temporal coherence are not measured in the main benchmark; V-JEPA reranking is gated out. \\
+What is the most consequential discovered issue? & Zero OSRM penalty due to parameter-name mismatch; checked in logs and reproduced on a small CPU model. Results are relabelled rather than attributed to a nonexistent treatment. \\
+\bottomrule
+\end{longtable}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

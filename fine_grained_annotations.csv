@@ -1,0 +1,1 @@
+pair_id,action,prompt,seed,left_video,right_video,rater_id,semantic_left,semantic_right,permanence_left,permanence_right,trajectory_left,trajectory_right,contact_left,contact_right,response_left,response_right,temporal_left,temporal_right,physical_preference,cannot_judge,violation_notes

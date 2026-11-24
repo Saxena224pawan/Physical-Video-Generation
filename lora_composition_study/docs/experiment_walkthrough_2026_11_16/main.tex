@@ -1,0 +1,262 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,array,xcolor,xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem,fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Our physics-video experiments}\fancyhead[R]{\small 16 November 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{16pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{3em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=4pt,topsep=3pt}
+\definecolor{ink}{HTML}{183349}
+\definecolor{flowfill}{HTML}{EEF4FA}
+\definecolor{issuefill}{HTML}{FFF2DF}
+\definecolor{sidefill}{HTML}{F0EEF8}
+\newcommand{\pagetitle}[2]{{\LARGE\bfseries\color{ink}#1\par}\vspace{2mm}{\large #2\par}\vspace{3mm}}
+\newcommand{\rf}[1]{\hyperref[ref:#1]{[#1]}}
+\newcommand{\question}[1]{\textbf{Question:} #1\par}
+\newcommand{\what}[1]{\textbf{What we did:} #1\par}
+\newcommand{\found}[1]{\textbf{What happened:} #1\par}
+\newcommand{\evidence}[1]{{\small\textbf{Evidence:} #1\par}}
+\newcommand{\note}[1]{\noindent\colorbox{issuefill}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par}
+\tikzset{box/.style={draw=ink!40,fill=flowfill,rounded corners=3pt,align=center,text width=13.4cm,minimum height=1.05cm,inner sep=7pt,font=\normalsize},smallbox/.style={box,text width=6.1cm},sidebox/.style={box,fill=sidefill},issue/.style={box,fill=issuefill},arrow/.style={-{Latex[length=2.2mm]},draw=ink!75,line width=.8pt}}
+
+\begin{document}
+\pagetitle{What have we done so far?}{A simple experiment map, with checked file references}
+\textbf{The main question:} Can we train small add-ons separately, then combine them to make generated videos follow several physical instructions?
+
+\begin{center}
+\begin{tikzpicture}[node distance=4.5mm]
+\node[box] (a) {\textbf{1. Try a small gravity/bounce pilot}\\Train one add-on for falling and one for bouncing.};
+\node[box,below=of a] (b) {\textbf{2. Try four property add-ons}\\Force, friction, bounciness and deformation; combine them.};
+\node[box,below=of b] (c) {\textbf{3. Use one common pool-table dataset}\\Reduce differences in scene type between the experts.};
+\node[box,below=of c] (d) {\textbf{4. Train three experts; try several combinations}\\Force, friction and restitution (bounciness).};
+\node[box,below=of d] (e) {\textbf{5. Generate and automatically evaluate the videos}\\Main large-model benchmark: 15 conditions, 3,840 videos.};
+\node[issue,below=of e] (f) {\textbf{6. Where we are now}\\Runs are complete; a general physics improvement is not established.};
+\draw[arrow] (a)--(b);\draw[arrow] (b)--(c);\draw[arrow] (c)--(d);\draw[arrow] (d)--(e);\draw[arrow] (e)--(f);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Separate side experiment:} We also trained a V-JEPA-based evaluator. It failed its checking test, so it was not used to select better generated videos. See page~\pageref{vjepa}.
+
+\textbf{Words used in this guide}
+\begin{itemize}
+\item \textbf{Base:} the original video model, before our add-ons.
+\item \textbf{LoRA / expert:} a small trained add-on, such as the force expert.
+\item \textbf{Merge / combination:} a way of mixing add-ons after training.
+\item \textbf{Restitution:} how strongly a ball rebounds after a collision.
+\end{itemize}
+\textbf{How to read this:} follow the numbered pages. Bracketed references such as \rf{R02} point to checked local paths at the end. This guide describes saved experiments, not just the original plans.
+
+\newpage
+\pagetitle{1--2. The early experiments}{Small pilots that came before the common-data study}
+\textbf{Experiment 1: gravity and bouncing}
+\question{Does a small amount of action-specific training improve falling or bouncing videos?}
+\what{The saved pilot manifest has 50 prepared clips: 20 gravity, 20 bounce and 10 evaluator-test clips. The final saved gravity and bounce add-ons each used 16 clips and 100 training steps. Both used LoRA rank 16 and learning rate 0.0001.}
+\found{A small automatic Qwen test compared eight Base/LoRA video pairs: four gravity and four bounce. It preferred Base in five pairs and LoRA in three. The judge was not checked against human ratings, so these are pilot observations, not a validated physical-quality result.}
+\evidence{Prepared data \rf{R01}; actual training records \rf{R02}; videos \rf{R03}; pilot result \rf{R04}.}
+
+\vspace{3mm}\textbf{Experiment 2: four different property add-ons}
+\question{Can several separately trained physical-property add-ons work together?}
+\what{We trained force, friction, restitution and deformation add-ons. Each used 200 clips, 1,000 steps, rank 16 and learning rate 0.0001. They came from different types of scene: sliding blocks, rigid ball drops and soft ball drops.}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[box] (a) {Four add-ons trained on different scene types};
+\node[box,below=of a] (b) {Try simple addition, normalized addition\\and manually chosen weights};
+\node[issue,below=of b] (c) {Appearance and physics can change together\\This makes the result difficult to interpret};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\found{Eight prompts tested four generation conditions: Base plus the three combination rules. The unvalidated automatic ratings did not show an improvement from the combinations. The manually chosen weights were not learned by an optimizer.}
+\evidence{Data \rf{R05}; trained add-ons \rf{R06}; videos \rf{R07}; automatic ratings \rf{R08}.}
+\note{\textbf{Why we changed direction:} the next study uses one pool-table scenario for all experts. Deformation is left out of that study because the common pool-table data do not supply a paired deformation experiment.}
+
+\newpage
+\pagetitle{3. Put every expert on the same dataset}{This is the main change in the current study}
+\textbf{Source:} two local PhyCo pool-table archives, containing 14,999 usable simulator samples according to the saved source index. These are simulation videos, not recordings of real tables. Archive locations are \rf{R22} and \rf{R23}.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[box] (a) {\textbf{Choose 32 physical-control combinations}\\Low/high force $\times$ low/high friction $\times$ low/high restitution\\$\times$ four movement directions};
+\node[box,text width=4.0cm] (b) at (-5.1,-2.2) {\textbf{800 training}\\Learn the add-ons};
+\node[box,text width=4.0cm] (c) at (0,-2.2) {\textbf{192 validation}\\Choose settings};
+\node[box,text width=4.0cm] (d) at (5.1,-2.2) {\textbf{384 test}\\Held-out audit};
+\draw[arrow](a.south)--(b.north);\draw[arrow](a.south)--(c.north);\draw[arrow](a.south)--(d.north);
+\end{tikzpicture}
+\end{center}
+The three sets have separate sample IDs. Validation and test each cover all 32 control combinations. Training is nearly balanced, with 18--26 clips per combination.
+
+\textbf{Same clips, different captions.} All three experts see the same 800 training clips. Their captions emphasize different properties:
+\begin{itemize}
+\item \textbf{Force expert:} weak/strong push and movement direction.
+\item \textbf{Friction expert:} low/high table friction.
+\item \textbf{Restitution expert:} low/high rebound setting.
+\end{itemize}
+This is not three independent sets of 800 scenes. It is one set of 800 clips reused to train three add-ons separately.
+
+\textbf{Video format:} the pool-table study uses 97 frames at 12 fps. Earlier pilot preparation used a 98-frame convention; that is a different stage. Retiming source footage does not change the simulation itself.
+
+\note{\textbf{Actual tuning subset:} the code selected combination settings on 24 representative validation clips, not all 192. Those 24 cover 24 control combinations. The generated-video benchmark covers all 32.}
+\evidence{Frozen split and caption manifests \rf{R09}; converted clips \rf{R10}.}
+
+\newpage
+\pagetitle{4. Train the experts before mixing them}{Training and combining are two different operations}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[box] (a) {\textbf{Same dataset, two separate base models}};
+\node[smallbox] (b) at (-3.7,-1.7) {\textbf{Earlier small-model study}\\Wan 2.1 T2V 1.3B};
+\node[smallbox] (c) at (3.7,-1.7) {\textbf{Main large-model study}\\Wan 2.2 T2V-A14B};
+\node[smallbox,below=of b] (d) {Train three experts:\\force / friction / restitution\\from the same small base};
+\node[smallbox,below=of c] (e) {Train three experts:\\force / friction / restitution\\from the same large base};
+\draw[arrow](a)--(b);\draw[arrow](a)--(c);\draw[arrow](b)--(d);\draw[arrow](c)--(e);
+\end{tikzpicture}
+\end{center}
+\textbf{For each expert in this study:}
+\begin{itemize}
+\item 800 common training clips; 1,500 training updates.
+\item LoRA rank 16; learning rate 0.0001; one clip per update.
+\item 97 input frames resized to 448 pixels wide by 256 high.
+\item Base weights stay frozen; the small LoRA parameters are trained.
+\end{itemize}
+\textbf{What training success means:} the saved training loss decreases. This shows that the add-on learns the training objective. It does not by itself show that generated balls move more correctly.
+
+\textbf{What happened in the small-model study?} Three experts were trained, methods were selected, and a historical 32-prompt comparison was saved. Its v2 audit records 352 videos: 32 prompts times 11 conditions. This is separate from the main large-model 3,840-video benchmark.
+
+\textbf{Two important technical qualifications}
+\begin{itemize}
+\item The folder alias says \texttt{wan22\_1\_3b}, but the saved checkpoint path resolves to \textbf{Wan 2.1 1.3B}.
+\item A14B has two transformer components. The trainer attaches LoRA to the first component only; it is not training both components.
+\end{itemize}
+\evidence{Small-model comparison \rf{R11}; both families' training records and weights \rf{R12}.}
+
+\newpage
+\pagetitle{5. Try different ways of combining the add-ons}{The seven earlier combination conditions}
+\textbf{These methods use already-trained experts.} Most select settings on reference-video prediction loss, then keep those settings fixed for generation. This selection loss is not the physics score of a generated MP4.
+
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{.29\linewidth}p{.64\linewidth}}
+\toprule Name in our runs & Plain-language description of what the code did \\
+\midrule
+Task arithmetic & Use all three experts with equal, normalized weights. \\
+LoRAHub-style & Try a small grid of nonnegative weights. The selected large-model vector uses only the force expert. \\
+TIES & Remove small changes, resolve conflicting signs, and rebuild a compact merged add-on. \\
+DARE+TIES & Also drop and rescale some changes before the sign-aware merge. \\
+Zip-style force + friction & Try three scalar mixtures of the force and friction factors. This is a simplified pair-mixing baseline. \\
+Zip-style pair + restitution & Add the restitution expert to the selected force/friction pair and choose the relative weight. \\
+Physics router & Change the relative expert weights using the requested low/high property settings. It is a fixed rule, not a trained router. \\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}\textbf{Why there were originally 11 conditions}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[box] (a) {1 original model + 3 individual experts + 7 combinations};
+\node[box,below=of a] (b) {\textbf{11 conditions in the original large-model benchmark}\\Each condition receives the same prompts and random seeds};
+\draw[arrow](a)--(b);
+\end{tikzpicture}
+\end{center}
+\note{\textbf{Names need care.} Some branches are simplified versions inspired by papers. Our Zip-style scalar mixing is not the full learned-mask ZipLoRA method, and our router does not learn its routing rule.}
+\evidence{Selected settings and saved combinations \rf{R13}; original benchmark videos \rf{R14}.}
+
+\newpage
+\pagetitle{6. Add the recent combination experiments}{Four additional conditions: the jobs that just finished}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{.29\linewidth}p{.64\linewidth}}
+\toprule Recent condition & What it tried and what actually happened \\
+\midrule
+CAT / LoRA-Soup-style & Join the expert factors into one larger add-on. It stores rank 48. The chosen weights again use only the force expert, so this is not evidence of combining all three skills. \\
+KnOTS-style TIES & Put expert changes into a shared mathematical basis, then apply TIES. Test nine settings: three basis sizes and three trimming levels. \\
+KnOTS-style DARE+TIES & Use the same shared-basis idea, with dropout/rescaling before merging the small core updates. Again test nine settings. \\
+OSRM-labelled KnOTS & Train a new expert chain intended to discourage overlap, then use KnOTS-style TIES. The intended overlap penalty stayed zero throughout training: the regularization did not activate. \\
+\bottomrule
+\end{tabular}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[box] (a) {\textbf{Three recent conditions}\\Reuse the independently trained force, friction and restitution experts};
+\node[sidebox,below=of a] (b) {\textbf{Separate OSRM-labelled branch}\\New force expert $\rightarrow$ new friction expert $\rightarrow$ new restitution expert};
+\node[issue,below=of b] (c) {\textbf{The jobs completed, but the intended penalty was inactive}\\Keep these outputs as a separate retrained-expert condition};
+\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\textbf{Selected KnOTS settings:} TIES chose basis 16 / trimming density 0.25; DARE+TIES chose basis 32 / density 0.50. The OSRM-labelled branch chose basis 16 / density 0.25. These are saved validation selections, not choices made from test-video physics scores.
+
+\note{\textbf{What the OSRM issue means:} its videos exist and can be compared. However, a change in their scores cannot be credited to successful orthogonality training. The penalty logs and a small reproducer support this qualification.}
+\evidence{Method summaries \rf{R13}; recent videos \rf{R15}; OSRM training logs \rf{R17}; defect check \rf{R20}.}
+
+\newpage
+\pagetitle{7. Generate and compare videos}{This part is complete}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm]
+\node[box] (a) {\textbf{32 physical-control combinations}\\One representative test caption for each combination};
+\node[box,below=of a] (b) {\textbf{Repeat each caption with 8 shared random seeds}\\The same random starting seeds are used across methods};
+\node[box,below=of b] (c) {\textbf{256 generated videos per condition}\\97 frames at 12 fps; 448 by 256 pixels; 20 generation steps};
+\node[box,below=of c] (d) {\textbf{Automatically track the ball}\\Measure direction and responses to force, friction and restitution};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);
+\end{tikzpicture}
+\end{center}
+\begin{center}\input{inventory_table.tex}\end{center}
+\textbf{What the automatic checks ask}
+\begin{itemize}
+\item \textbf{Direction:} does the tracked object move toward the requested screen direction?
+\item \textbf{Force:} does a high-force prompt produce more displacement than its matched low-force prompt?
+\item \textbf{Friction:} does the ball retain less speed with high friction?
+\item \textbf{Restitution:} does high restitution produce a larger measured rebound-speed ratio?
+\end{itemize}
+\textbf{What the results currently say:} some methods score better on some properties, but we cannot yet say the combinations generally improve physics. Two ways of calculating uncertainty give different answers: the original calculation supports no clear positive gains, while grouping by random seed gives five possible gains. That disagreement is recorded in the long report. Human checking is still needed to know whether these automatic measurements are trustworthy.
+\textbf{Caution:} a tracker can follow the wrong object. Some videos are not scorable, and different methods leave different numbers scorable. A high automatic score is not proof of physically correct motion.
+\evidence{Original videos \rf{R14}; recent videos \rf{R15}; all 3,840 evaluation records \rf{R16}.}
+
+\newpage
+\pagetitle{8. How we evaluated things}{These checks answer different questions}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{.23\linewidth}p{.38\linewidth}p{.28\linewidth}}
+\toprule Check & Question it answers & Current status \\
+\midrule
+Training / denoising loss & Can the add-on predict the training or reference-video target better? & Measured. Useful for fitting and selecting settings. \\
+Qwen visual judge & Does an AI judge think selected frames look physically plausible? & Used in earlier pilots. Not validated against human labels. \\
+Ball tracker & Do generated motions change in the expected way when a prompt control changes? & Main large-model automatic evaluation completed. \\
+V-JEPA evaluator & Does a learned future-prediction model recognize the correct physical controls? & Trained, but failed its checking test. See next page. \\
+Human ratings & Do people agree that motion is physically plausible, and do automatic checks agree with them? & Proposed follow-up; no completed main-study human-validation result is reported. \\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}\textbf{An earlier evaluation error was also found.} The A14B v1 file gave exactly the same denoising score to every method. The code had disabled the add-ons for Base and did not re-enable them correctly for later conditions. The repaired v2 evaluation distinguishes the conditions. The identical old scores are not evidence that the methods are equally good.
+
+\note{\textbf{The key distinction:} improving training loss, changing tracked ball motion, and improving human-judged physical quality are three different claims. Only the first two have measurements in the main completed study.}
+\textbf{If you want to follow the work now:}
+\begin{enumerate}[leftmargin=1.5em,itemsep=5pt]
+\item Start with the video folders in \rf{R14} and \rf{R15}.
+\item For the same \texttt{seed\_00} and the same control-cell folder, compare Base against a combination.
+\item Read the corresponding method's settings in \rf{R13} and its tracker results in \rf{R16}.
+\end{enumerate}
+\evidence{Early score files are under \rf{R13} in evaluation\_v1/ and evaluation\_v2/; main tracker output \rf{R16}; Qwen pilot \rf{R04}; planned human protocol \rf{R21}.}
+
+\newpage
+\pagetitle{9. The separate V-JEPA experiment}{An attempt to build another physics evaluator}
+\label{vjepa}
+\question{Can a model learn what should happen next from early frames and explicit physical controls?}
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[sidebox] (a) {\textbf{Use the PhyCo pool-table source videos}\\14,423 training; 192 development; 384 test clips};
+\node[sidebox,below=of a] (b) {\textbf{Freeze the V-JEPA visual encoder}\\Train a new predictor for PhyCo's physical controls};
+\node[sidebox,below=of b] (c) {\textbf{Check it before using it on generated videos}\\Does it prefer correct controls over deliberately wrong ones?};
+\node[issue,below=of c] (d) {\textbf{The saved calibration gate failed}\\It did not reliably distinguish correct from incorrect controls};
+\node[issue,below=of d] (e) {\textbf{Do not claim video-selection improvements}\\No successful V-JEPA-based reranking result is reported};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);\draw[arrow](d)--(e);
+\end{tikzpicture}
+\end{center}
+\textbf{How this differs from LoRA training:} this model was intended to judge future physical consistency. It does not modify Wan or any LoRA in this experiment.
+
+\textbf{Saved training result:} the selected predictor checkpoint is step 13,000; training stopped at step 18,000. A completed training run does not mean the evaluator passed calibration.
+\textbf{Example result:} the correct-control win rate for restitution was about 53.1\%, with an uncertainty interval that still included 50\%. The saved gate also failed for force, direction and friction.
+
+\textbf{Current next step:} validate the automatic evaluators against blinded human judgments on existing videos, or first repair and recheck a specific evaluator. This is follow-up work, not a completed result.
+\evidence{Training configuration and model \rf{R18}; failed calibration result \rf{R19}.}
+
+\newpage
+\input{references_paths.tex}
+\end{document}

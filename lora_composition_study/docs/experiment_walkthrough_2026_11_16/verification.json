@@ -1,0 +1,14 @@
+{
+  "pages": 13,
+  "explanation_pages": 9,
+  "path_reference_pages": 4,
+  "verified_paths": 24,
+  "pdf_sha256": "0b9e8b08d2e65c0a5651a96e3fb006c7a3d070414515270cf31b375efc10c25e",
+  "checks": [
+    "all cited paths exist",
+    "factual assertions passed",
+    "references resolved",
+    "no overflowing lines or boxes"
+  ],
+  "experiments_modified": false
+}

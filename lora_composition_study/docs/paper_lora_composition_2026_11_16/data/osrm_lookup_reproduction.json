@@ -1,0 +1,12 @@
+{
+  "exported_key": "transformer.blocks.0.attn1.to_q.lora_A.weight",
+  "actual_parameter_names": [
+    "blocks.0.attn1.to_q.lora_A.default.weight",
+    "blocks.0.attn1.to_q.lora_B.default.weight"
+  ],
+  "expected_aligned_squared_cosine": 1.0,
+  "observed_original_penalty": 0.0,
+  "penalty_after_reference_prefix_correction": 1.0,
+  "uses_gpu": false,
+  "modifies_experiments": false
+}

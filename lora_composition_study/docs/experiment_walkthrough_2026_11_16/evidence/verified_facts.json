@@ -1,0 +1,555 @@
+{
+  "snapshot_date": "2026-11-16",
+  "pilot_prepared_clips": 50,
+  "training": {
+    "pilot": {
+      "gravity": {
+        "split": "gravity",
+        "steps": 100,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 16,
+        "max_samples": 16
+      },
+      "bounce": {
+        "split": "bounce",
+        "steps": 100,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 16,
+        "max_samples": 16
+      }
+    },
+    "properties": {
+      "force": {
+        "split": "force",
+        "steps": 1000,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 200,
+        "max_samples": null
+      },
+      "friction": {
+        "split": "friction",
+        "steps": 1000,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 200,
+        "max_samples": null
+      },
+      "restitution": {
+        "split": "restitution",
+        "steps": 1000,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 200,
+        "max_samples": null
+      },
+      "deformation": {
+        "split": "deformation",
+        "steps": 1000,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 200,
+        "max_samples": null
+      }
+    },
+    "small_model": {
+      "force": {
+        "split": "force",
+        "base_id": "wan22_1_3b",
+        "base_model": "/home/vault/v123be/v123be36/Wan2.1-T2V-1.3B-Diffusers",
+        "base_fingerprint": "b8b28e022329acf975e027579a1d2dc3de44dba28f4c909b98a880fbf5b0de7d",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448
+      },
+      "friction": {
+        "split": "friction",
+        "base_id": "wan22_1_3b",
+        "base_model": "/home/vault/v123be/v123be36/Wan2.1-T2V-1.3B-Diffusers",
+        "base_fingerprint": "b8b28e022329acf975e027579a1d2dc3de44dba28f4c909b98a880fbf5b0de7d",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448
+      },
+      "restitution": {
+        "split": "restitution",
+        "base_id": "wan22_1_3b",
+        "base_model": "/home/vault/v123be/v123be36/Wan2.1-T2V-1.3B-Diffusers",
+        "base_fingerprint": "b8b28e022329acf975e027579a1d2dc3de44dba28f4c909b98a880fbf5b0de7d",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448
+      }
+    },
+    "large_model": {
+      "force": {
+        "split": "force",
+        "base_id": "wan22_t2v_a14b",
+        "base_model": "/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers",
+        "base_fingerprint": "9787428872b458feb75008857091964da11cd37a606dbd89eb0c8a4939c7c798",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448,
+        "memory_reduced": true
+      },
+      "friction": {
+        "split": "friction",
+        "base_id": "wan22_t2v_a14b",
+        "base_model": "/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers",
+        "base_fingerprint": "9787428872b458feb75008857091964da11cd37a606dbd89eb0c8a4939c7c798",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448,
+        "memory_reduced": true
+      },
+      "restitution": {
+        "split": "restitution",
+        "base_id": "wan22_t2v_a14b",
+        "base_model": "/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers",
+        "base_fingerprint": "9787428872b458feb75008857091964da11cd37a606dbd89eb0c8a4939c7c798",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448,
+        "memory_reduced": true
+      }
+    },
+    "osrm_labelled": {
+      "force": {
+        "split": "force",
+        "base_id": "wan22_t2v_a14b",
+        "base_model": "/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers",
+        "base_fingerprint": "9787428872b458feb75008857091964da11cd37a606dbd89eb0c8a4939c7c798",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448,
+        "memory_reduced": true,
+        "training_method": "independent",
+        "orthogonality_weight": 0.0,
+        "orthogonal_references": []
+      },
+      "friction": {
+        "split": "friction",
+        "base_id": "wan22_t2v_a14b",
+        "base_model": "/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers",
+        "base_fingerprint": "9787428872b458feb75008857091964da11cd37a606dbd89eb0c8a4939c7c798",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448,
+        "memory_reduced": true,
+        "training_method": "osrm_style",
+        "orthogonality_weight": 0.05,
+        "orthogonal_references": [
+          "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/force"
+        ]
+      },
+      "restitution": {
+        "split": "restitution",
+        "base_id": "wan22_t2v_a14b",
+        "base_model": "/home/vault/v123be/v123be36/sceneweaver_models/Wan2.2-T2V-A14B-Diffusers",
+        "base_fingerprint": "9787428872b458feb75008857091964da11cd37a606dbd89eb0c8a4939c7c798",
+        "steps": 1500,
+        "rank": 16,
+        "lr": 0.0001,
+        "samples": 800,
+        "max_samples": null,
+        "frames": 97,
+        "fps": 12,
+        "height": 256,
+        "width": 448,
+        "memory_reduced": true,
+        "training_method": "osrm_style",
+        "orthogonality_weight": 0.05,
+        "orthogonal_references": [
+          "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/force",
+          "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/friction"
+        ]
+      }
+    }
+  },
+  "main_dataset": {
+    "version": "composition_v1",
+    "counts": {
+      "train": 800,
+      "validation": 192,
+      "test": 384
+    },
+    "cells": 32,
+    "frames": 97,
+    "fps": 12
+  },
+  "video_inventory": {
+    "evaluation_v3_multiseed": {
+      "ziplora_plus_restitution": 256,
+      "force_expert": 256,
+      "friction_expert": 256,
+      "base": 256,
+      "ties": 256,
+      "router": 256,
+      "restitution_expert": 256,
+      "task_arithmetic": 256,
+      "lorahub": 256,
+      "dare_ties": 256,
+      "ziplora_force_friction": 256
+    },
+    "evaluation_v4_new_methods": {
+      "cat_soup": 256,
+      "knots_dare_ties": 256,
+      "osrm_knots_ties": 256,
+      "knots_ties": 256
+    }
+  },
+  "main_videos": 3840,
+  "main_methods": 15,
+  "orthogonality_audit": {
+    "friction": {
+      "steps": 1500,
+      "maximum_recorded_penalty": 0.0
+    },
+    "restitution": {
+      "steps": 1500,
+      "maximum_recorded_penalty": 0.0
+    }
+  },
+  "vjepa_calibration": {
+    "cache_index": "/home/vault/v123be/v123be36/video_physical/vjepa_physics_v1/latent_cache/test/epoch_0000/shard_0000/index.jsonl",
+    "checkpoint": "video_physical/lora_composition_study/vjepa_physics_v1/checkpoints/action_predictor/best.pt",
+    "control_shuffled_baseline": {
+      "margin": {
+        "lower": -2.718999652036776e-06,
+        "mean": 2.444091175372402e-07,
+        "upper": 3.3783465672361883e-06
+      },
+      "win_rate": {
+        "lower": 0.453125,
+        "mean": 0.5026041666666666,
+        "upper": 0.5520833333333334
+      }
+    },
+    "count": 384,
+    "gate": {
+      "criterion": "each single-property paired margin bootstrap lower bound > 0 and win-rate lower bound > 0.5",
+      "passed": false
+    },
+    "manifest": "video_physical/lora_composition_study/vjepa_physics_v1/manifests/test.jsonl",
+    "mode": "real_video_calibration",
+    "properties": {
+      "direction": {
+        "margin": {
+          "lower": -2.2078247032671544e-06,
+          "mean": -4.819933868323764e-07,
+          "upper": 1.2296785522873201e-06
+        },
+        "win_rate": {
+          "lower": 0.4557291666666667,
+          "mean": 0.5052083333333334,
+          "upper": 0.5572916666666666
+        }
+      },
+      "force": {
+        "margin": {
+          "lower": -1.8680885356540481e-06,
+          "mean": -3.604460895682375e-07,
+          "upper": 1.1642011183236407e-06
+        },
+        "win_rate": {
+          "lower": 0.4557291666666667,
+          "mean": 0.5052083333333334,
+          "upper": 0.5572916666666666
+        }
+      },
+      "friction": {
+        "margin": {
+          "lower": -3.154287333018146e-06,
+          "mean": 1.423080296566089e-07,
+          "upper": 3.4003762266365796e-06
+        },
+        "win_rate": {
+          "lower": 0.4634765625,
+          "mean": 0.5130208333333334,
+          "upper": 0.5625
+        }
+      },
+      "restitution": {
+        "margin": {
+          "lower": -1.8166030107143645e-06,
+          "mean": 6.668900217240056e-07,
+          "upper": 3.099290673465775e-06
+        },
+        "win_rate": {
+          "lower": 0.4817708333333333,
+          "mean": 0.53125,
+          "upper": 0.5833333333333334
+        }
+      }
+    }
+  },
+  "selected": {
+    "lorahub": {
+      "force": 1.0,
+      "friction": 0.0,
+      "restitution": 0.0
+    },
+    "cat_soup": {
+      "force": 1.0,
+      "friction": 0.0,
+      "restitution": 0.0
+    },
+    "knots_ties": {
+      "grid_summary": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_ties_grid/basis_16_density_0.25/method_summary.json",
+      "fused_adapter": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_ties_grid/basis_16_density_0.25/fused_adapter",
+      "basis_rank": 16,
+      "density": 0.25,
+      "validation_loss": 0.45669221552088857
+    },
+    "knots_dare_ties": {
+      "grid_summary": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_dare_ties_grid/basis_32_density_0.5/method_summary.json",
+      "fused_adapter": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_dare_ties_grid/basis_32_density_0.5/fused_adapter",
+      "basis_rank": 32,
+      "density": 0.5,
+      "validation_loss": 0.3527027435290317
+    },
+    "osrm_knots_ties": {
+      "grid_summary": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/osrm_knots_ties_grid/basis_16_density_0.25/method_summary.json",
+      "fused_adapter": "video_physical/lora_composition_study/runs/wan22_t2v_a14b/osrm_knots_ties_grid/basis_16_density_0.25/fused_adapter",
+      "basis_rank": 16,
+      "density": 0.25,
+      "validation_loss": 0.4360746199575563
+    }
+  },
+  "positive_saved_paired_intervals": 0,
+  "interpretation": "No general physical improvement established. A seed-cluster sensitivity in the longer report gives five nominal positives; human validation is not complete.",
+  "references": [
+    {
+      "id": "R01",
+      "title": "First pilot: prepared data and manifest",
+      "path": "/home/hpc/v123be/v123be36/video_physical/data/phyco_pilot/manifests",
+      "verified_exists": true
+    },
+    {
+      "id": "R02",
+      "title": "First pilot: final trained add-ons",
+      "path": "/home/hpc/v123be/v123be36/video_physical/adapters",
+      "verified_exists": true
+    },
+    {
+      "id": "R03",
+      "title": "First pilot: generated video pairs",
+      "path": "/home/hpc/v123be/v123be36/video_physical/results/heldout_base_vs_lora",
+      "verified_exists": true
+    },
+    {
+      "id": "R04",
+      "title": "First pilot: automated ratings",
+      "path": "/home/hpc/v123be/v123be36/video_physical/results/fine_grained_autoeval_report.md",
+      "verified_exists": true
+    },
+    {
+      "id": "R05",
+      "title": "Four-property pilot: data",
+      "path": "/home/hpc/v123be/v123be36/video_physical/data/phyco_properties/manifests/training_manifest.jsonl",
+      "verified_exists": true
+    },
+    {
+      "id": "R06",
+      "title": "Four-property pilot: trained add-ons",
+      "path": "/home/hpc/v123be/v123be36/video_physical/adapters_properties",
+      "verified_exists": true
+    },
+    {
+      "id": "R07",
+      "title": "Four-property pilot: generated videos",
+      "path": "/home/hpc/v123be/v123be36/video_physical/results/composition_addition_benchmark_a40",
+      "verified_exists": true
+    },
+    {
+      "id": "R08",
+      "title": "Four-property pilot: automatic scores",
+      "path": "/home/hpc/v123be/v123be36/video_physical/results/composition_addition_autoeval_a40.jsonl",
+      "verified_exists": true
+    },
+    {
+      "id": "R09",
+      "title": "Common pool-table data: frozen splits",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/data/composition_v1/manifests",
+      "verified_exists": true
+    },
+    {
+      "id": "R10",
+      "title": "Common pool-table data: converted clips",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/data/composition_v1/clips_12fps",
+      "verified_exists": true
+    },
+    {
+      "id": "R11",
+      "title": "Earlier small-model study",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_1_3b/a100_replica/evaluation_v2",
+      "verified_exists": true
+    },
+    {
+      "id": "R12",
+      "title": "Common-data independent LoRAs",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters",
+      "verified_exists": true
+    },
+    {
+      "id": "R13",
+      "title": "A14B: selected combinations and settings",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b",
+      "verified_exists": true
+    },
+    {
+      "id": "R14",
+      "title": "Original 11-condition video benchmark",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v3_multiseed/renders",
+      "verified_exists": true
+    },
+    {
+      "id": "R15",
+      "title": "Recent four-condition video benchmark",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/renders",
+      "verified_exists": true
+    },
+    {
+      "id": "R16",
+      "title": "Final combined evaluation",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/generated_physics_unified",
+      "verified_exists": true
+    },
+    {
+      "id": "R17",
+      "title": "OSRM-labelled expert-training branch",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b",
+      "verified_exists": true
+    },
+    {
+      "id": "R18",
+      "title": "V-JEPA: configuration and selected model",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/checkpoints/action_predictor",
+      "verified_exists": true
+    },
+    {
+      "id": "R19",
+      "title": "V-JEPA: failed held-out calibration",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/scores/real_calibration_report.json",
+      "verified_exists": true
+    },
+    {
+      "id": "R20",
+      "title": "Evidence for the OSRM lookup defect",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/docs/paper_lora_composition_2026_11_16/data/osrm_lookup_reproduction.json",
+      "verified_exists": true
+    },
+    {
+      "id": "R21",
+      "title": "Human evaluation: planned protocol",
+      "path": "/home/hpc/v123be/v123be36/video_physical/fine_grained_evaluation.md",
+      "verified_exists": true
+    },
+    {
+      "id": "R22",
+      "title": "Source archives: first date",
+      "path": "/home/vault/v123be/v123be36/phyco_kubric/pool_table_force/2025-09-26.tar.gz",
+      "verified_exists": true
+    },
+    {
+      "id": "R23",
+      "title": "Source archives: second date",
+      "path": "/home/vault/v123be/v123be36/phyco_kubric/pool_table_force/2025-09-27.tar.gz",
+      "verified_exists": true
+    },
+    {
+      "id": "R24",
+      "title": "Long technical report and evidence",
+      "path": "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/docs/paper_lora_composition_2026_11_16",
+      "verified_exists": true
+    }
+  ],
+  "source_sha256": {
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v4_new_methods/generated_physics_unified/report.json": "843bbda440b33490b5c20272c6fe08cae64f664a91f15180e25d3b59335c6299",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/data/composition_v1/manifests/summary.json": "f33ba345db576d99b1d7c34a6648eb60133185b86a1693f9e335199e621d808f",
+    "/home/hpc/v123be/v123be36/video_physical/data/phyco_pilot/manifests/training_manifest.jsonl": "8841a185ed81e8d1e7639bc5d8c74680b5c6bf7955a1de3fb4315ef269ec410c",
+    "/home/hpc/v123be/v123be36/video_physical/adapters/gravity/run.json": "dae7eb570085da0a8010b601a173435f41b6cce061cb9516d84e4f02e9a2d6f6",
+    "/home/hpc/v123be/v123be36/video_physical/adapters/bounce/run.json": "d49b90930f338393f08ac6ed1c4f3ead5c58cbb08252f4e0a7823eb8d628b37e",
+    "/home/hpc/v123be/v123be36/video_physical/adapters_properties/force/run.json": "c0d17be2041ea56d7a3ed2218decf05eaab215da832c14aca8b3e7f8ac968b1e",
+    "/home/hpc/v123be/v123be36/video_physical/adapters_properties/friction/run.json": "4ed17dd178f2679844af083f933159e3c8c9e2552d572adc45c29b7aaa5454a7",
+    "/home/hpc/v123be/v123be36/video_physical/adapters_properties/restitution/run.json": "c55170f31b6684f4e5342707c84abdc3e3773b258a94df98c444ae2b9f40b9c0",
+    "/home/hpc/v123be/v123be36/video_physical/adapters_properties/deformation/run.json": "8e48ae95fd85d396c1acf8a5f61a9c6662a8252ff0df814ad47b57c983dcca9e",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters/wan22_1_3b/force/run.json": "3521eb46014394e85b74cf4f0001916004c306eac91118c16ff1643338875467",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters/wan22_1_3b/friction/run.json": "63eb3dc40d640b94906f322801a15f08f0eb270d8c27c119600609de83e8e9b1",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters/wan22_1_3b/restitution/run.json": "dd0c17d73d2fdea89879bf824256c45c916562a3c38f13d027d03a23d0f81b0c",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters/wan22_t2v_a14b/force/run.json": "2bd179258a6dbc9976ba5288bf406927d3a9f9d2d91130801561173872ce23ea",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters/wan22_t2v_a14b/friction/run.json": "e71b732bec3af0ae815aeceb38f75f03c88310983929690c6c3835eb4761c87d",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters/wan22_t2v_a14b/restitution/run.json": "a1cd6ab32a957749a6bc0b53fc7dfa26ef79bb6ba67ef9fd4530bbc837cbee42",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/force/run.json": "d8bc1068193ec2976bc0e086dc0e4cece3e792b7347dca607eb85497df71b82c",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/friction/run.json": "80435a1abfe05ea08809b9ffcf3c06a0c7bd3121697f88aa212c1070e76381ae",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/restitution/run.json": "7992895a4e61fd2792bb4c64007c2769f885002394b97b791b5cce3ac8f8818a",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/friction/metrics.jsonl": "0785eac35a01cb2c74140b88e7254a9498495afa3f52374a4b551eec55a4c820",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/adapters_osrm/wan22_t2v_a14b/restitution/metrics.jsonl": "68cc9d00bcc2b8259ac8402ae061713a7110201e826be7f46ebaa701d5fdc008",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/scores/real_calibration_report.json": "15a9dc6b77c46144d8f57ecba4d451cedaa2184e5ad8586907b7d5ada631fca4",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/manifests/worldmodel_v1_summary.json": "5fe4ac6c9cb20d30312bdd282cf253137495396034665751a51f7e3007eff8ac",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/checkpoints/action_predictor/train_config.json": "9acf300cb3e90f5d6a912840646e55c753979feb9e0e0aba586fdd3394b4fbfc",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/vjepa_physics_v1/checkpoints/action_predictor/selected_checkpoint.json": "11e0818de6ea1ccd45a9659000ff236789c96e23b0e5235d422b1b0449cc0f33",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/docs/paper_lora_composition_2026_11_16/data/osrm_lookup_reproduction.json": "afb11d884769f7a61a8ac9cf8e85ed1c08f5327909e527473ff4079c98242124",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/lorahub/method_summary.json": "afd9a4d8d26ab47db5ee40fbde03cce3f33eb88cd08732bf8ad6369957164008",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/cat_soup/method_summary.json": "b2640bc6b34022768991732736ce1316cb8bb337aa173f25e015d63c3861d18a",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_ties/method_summary.json": "2d8df6d2120f652a11e50b3116cc226ca726ab63f4788b1b6ebdc96ddac5f66f",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/knots_dare_ties/method_summary.json": "c1884f2fafdd676c55955defaf9a667ba9b63d3bd9b9cf35659cd783d7ce7c5a",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/osrm_knots_ties/method_summary.json": "a59a00153033da3fac34e5516f7aa2fe937d81dc4877c3a6dd07c5cdc247b6bc",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/runs/wan22_t2v_a14b/evaluation_v1/heldout_comparison.json": "fc5c66697a3838dd40e9999d37fc07bcfdbf8eb5012486ce50df8ae94c819e96",
+    "/home/hpc/v123be/v123be36/video_physical/results/fine_grained_autoeval_report.md": "b4a692a2a78028c3064c9a8531708eeae6c1475efc1706defe2ee8364eab101b",
+    "/home/hpc/v123be/v123be36/video_physical/results/composition_addition_autoeval_a40.jsonl": "5607366856d009f03aa0c6b22d58448f7bea80abe26c7de41212dad9b7f4efaa",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/prepare_pool_table.py": "d683a540b3d4b55b459ec4179d208c2db57183cff2edd387322e82022b2f302a",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/run_composition_method.py": "28c9892c5ab187ae9aafdb7d38a2d70f7d2eca04dfa281b6d546ca48fe467cc9",
+    "/home/hpc/v123be/v123be36/video_physical/lora_composition_study/evaluate_generated_physics.py": "f9fddf0d14c9dc273f9132c5e09d2bda463c161d6ef3b288433f08b70576d6cb"
+  }
+}
