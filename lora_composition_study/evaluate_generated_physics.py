@@ -402,6 +402,7 @@ def main() -> None:
                         help="Optional smoke-test limit; omitted evaluates every frozen rendered cell.")
     parser.add_argument("--seed-replicas", type=int, default=1,
                         help="Number of matched seed folders (seed_00, seed_01, ...) beneath renders/.")
+    parser.add_argument("--screen-direction-confirmed", action="store_true", help="Use direction labels only after confirming they correspond to screen coordinates.")
     parser.add_argument("--from-per-video", type=Path, default=None,
                         help="Regenerate summaries from an existing per_video.jsonl without rerunning tracking.")
     args = parser.parse_args()
@@ -419,6 +420,9 @@ def main() -> None:
         records = [json.loads(line) for line in args.from_per_video.read_text(encoding="utf-8").splitlines() if line.strip()]
         if any(record.get("base_id") != args.base_id for record in records):
             raise ValueError("--from-per-video contains records from a different base")
+        if not args.screen_direction_confirmed:
+            for record in records:
+                record.get("features", {}).pop("direction_cosine", None)
     cases_to_evaluate = cases if args.from_per_video is None else []
     for seed_index in range(args.seed_replicas):
         for index, row in enumerate(cases_to_evaluate):
@@ -436,7 +440,7 @@ def main() -> None:
                     frames, fps = read_video(video)
                     track = track_ball(frames)
                     entry.update({"decoded_frames": len(frames), "fps": fps, "track": track,
-                                  "features": trajectory_features(track["detections"], track.get("frame_size", [448, 256]), row["direction"])})
+                                  "features": trajectory_features(track["detections"], track.get("frame_size", [448, 256]), row["direction"] if args.screen_direction_confirmed else None)})
                 except (FileNotFoundError, cv2.error, OSError) as error:
                     entry.update({"decoded_frames": 0, "track": {"detections": [], "coverage": 0.0},
                                   "features": {"track_coverage": 0.0, "scorable": False}, "error": str(error)})
@@ -450,7 +454,9 @@ def main() -> None:
     report = {"schema_version": 1, "base_id": args.base_id, "evaluation_id": args.evaluation_id,
               "control_cells": len(cases), "seed_replicas": args.seed_replicas,
               "generated_cases": len(cases) * args.seed_replicas, "expected_frames": 97, "fps": 12,
-              "metric_scope": "generated MP4 trajectory contrasts; hard win rates and continuous soft-adherence scores are not denoising MSE or human-study results",
+              "metric_scope": "UNVALIDATED image-space trajectory proxies; not evidence of physical correctness or human-study results",
+              "tracker_accuracy_validated": False, "screen_direction_confirmed": args.screen_direction_confirmed,
+              "limitations": ["Track coverage is not tracking accuracy", "Physical proxies need independent human-annotated validation", "Single-camera image motion can confound camera and object motion"],
               "soft_adherence_definition": "expected_response / (expected_response + opposite_response); .50 is neutral, >.50 favors the requested physical response",
               "methods": by_method, "paired_vs_base": paired, "per_video": str(output / "per_video.jsonl")}
     (output / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

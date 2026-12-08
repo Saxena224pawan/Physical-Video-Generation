@@ -58,12 +58,15 @@ def _factorize(delta: torch.Tensor, rank: int, dtype: torch.dtype) -> tuple[torc
 def merge(
     paths: list[Path], output: Path, *, density: float = 0.5, dare_drop: float = 0.0,
     basis_rank: int = 32, rank: int = 16, seed: int = 0,
+    shard_index: int = 0, num_shards: int = 1,
 ) -> dict:
     """Create a KnOTS-TIES fused adapter from compatible independent experts."""
     if not 0 < density <= 1:
         raise ValueError("density must be in (0,1]")
     if not 0 <= dare_drop < 1:
         raise ValueError("dare_drop must be in [0,1)")
+    if num_shards < 1 or not 0 <= shard_index < num_shards:
+        raise ValueError('invalid shard index or count')
     tensors = [load_file(str(path / "pytorch_lora_weights.safetensors")) for path in paths]
     if not tensors:
         raise ValueError("at least one adapter is required")
@@ -73,7 +76,13 @@ def merge(
     result: dict[str, torch.Tensor] = {}
     audit: dict[str, dict] = {}
     rng = random.Random(seed)
-    for a_key, b_key in _pairs(tensors[0]):
+    for layer_index, (a_key, b_key) in enumerate(_pairs(tensors[0])):
+        if layer_index % num_shards != shard_index:
+            # Preserve the unsharded random-number stream: DARE draws one
+            # seed per input expert, in the original layer iteration order.
+            if dare_drop:
+                for _ in tensors: rng.randrange(2**31)
+            continue
         deltas = [item[b_key].float() @ item[a_key].float() for item in tensors]
         out_features, in_features = deltas[0].shape
         if any(delta.shape != (out_features, in_features) for delta in deltas):
@@ -97,11 +106,14 @@ def merge(
             "relative_svd_error": error,
         }
 
+    if not result:
+        raise ValueError('shard contains no LoRA layers')
     output.mkdir(parents=True, exist_ok=True)
     save_file({key: value.contiguous() for key, value in result.items()}, str(output / "pytorch_lora_weights.safetensors"))
     (output / "run.json").write_text(json.dumps({
         "method": "knots_dare_ties" if dare_drop else "knots_ties",
         "inputs": [str(path) for path in paths], "density": density, "dare_drop": dare_drop,
-        "basis_rank": basis_rank, "rank": rank, "seed": seed, "audit": audit,
+        "basis_rank": basis_rank, "rank": rank, "seed": seed, "shard_index":shard_index,
+        "num_shards":num_shards, "audit": audit,
     }, indent=2) + "\n")
     return audit
