@@ -12,4 +12,4 @@
 #SBATCH --error=/home/hpc/v123be/v123be36/video_physical/lora_composition_study/logs/render_a14b_%A_%a.err
 set -euo pipefail
 cd /home/hpc/v123be/v123be36
-/home/hpc/v123be/v123be36/.conda/envs/sceneweaver_runtime/bin/python -m video_physical.lora_composition_study.render_a14b_comparison
+/home/hpc/v123be/v123be36/.conda/envs/sceneweaver_runtime/bin/python -m video_physical.lora_composition_study.render_a14b_comparison "$@"

@@ -12,6 +12,7 @@ from .methods.ziplora import fuse_pair
 from .methods.router import route
 from .methods.knots import merge as knots_merge
 from .methods.cat_soup import compose as cat_compose
+from .a14b_v1_safety import flow_inputs, high_noise_sigma, sha256, verify_checkpoint_manifest
 
 ROOT=Path('video_physical/lora_composition_study')
 EXPERTS=('force','friction','restitution')
@@ -32,6 +33,26 @@ def records(path:Path, limit:int):
         if len(result)==limit: break
     return result
 
+def diverse_validation_records(path:Path, limit:int):
+    """Select only the new held-out validation pool-table clips, never test."""
+    rows=[json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+    if not rows or any(row.get('split')!='validation' for row in rows):
+        raise ValueError('New validation manifest must contain only validation records')
+    result=[]
+    for row in rows:
+        if row.get('scenario')!='pool_table_force': continue
+        bands=row.get('bands',{})
+        if any(bands.get(k) not in ('low','mid','high') for k in EXPERTS): continue
+        if not row.get('video') or not row.get('direction_image'): continue
+        direction=row['direction_image']
+        caption=(f'A pool table scene. An applied {bands["force"]} force points {direction}. '
+                 f'The surface friction is {bands["friction"]} and restitution is {bands["restitution"]}.')
+        result.append(row | {'caption':caption,'force_band':bands['force'],
+            'friction_band':bands['friction'],'restitution_band':bands['restitution'],'direction':direction})
+        if len(result)>=limit: break
+    if not result: raise ValueError('No eligible new pool-table validation records')
+    return result
+
 def setup(adapter_root:Path, base_id:str):
     from diffusers import WanPipeline
     if base_id not in BASES: raise ValueError(f'Unknown base: {base_id}')
@@ -45,7 +66,7 @@ def setup(adapter_root:Path, base_id:str):
     for name,path in adapters.items(): pipe.load_lora_weights(str(path),adapter_name=name)
     return pipe,provenance
 
-def cache_validation(pipe, rows):
+def cache_validation(pipe, rows, frames=97):
     cached=[]
     total = len(rows)
     print(f"[cache] starting immutable validation cache: {total} videos", flush=True)
@@ -53,18 +74,29 @@ def cache_validation(pipe, rows):
         for i,row in enumerate(rows):
             label = f"{i + 1:02d}/{total:02d} sample_id={row['sample_id']}"
             print(f"[cache {label}] decoding {row['video']}", flush=True)
-            video=read_video(row['video'],256,448,97).to('cuda',dtype=torch.bfloat16)
+            video=read_video(row['video'],256,448,frames).to('cuda',dtype=torch.bfloat16)
             print(f"[cache {label}] decoded; encoding video and prompt", flush=True)
             pipe.vae.to('cuda'); pipe.text_encoder.to('cuda')
-            lat=pipe.vae.encode(video).latent_dist.sample()
+            if pipe.config.boundary_ratio is not None:
+                latent_gen=torch.Generator('cuda').manual_seed(810000+i)
+                lat=pipe.vae.encode(video).latent_dist.sample(generator=latent_gen)
+            else:
+                lat=pipe.vae.encode(video).latent_dist.sample()
             mean=torch.tensor(pipe.vae.config.latents_mean,device='cuda',dtype=lat.dtype).view(1,-1,1,1,1)
             std=torch.tensor(pipe.vae.config.latents_std,device='cuda',dtype=lat.dtype).view(1,-1,1,1,1)
             lat=(lat-mean)/std
             prompt,_=pipe.encode_prompt(row['caption'],do_classifier_free_guidance=False,device='cuda',dtype=torch.bfloat16)
             gen=torch.Generator('cuda').manual_seed(910000+i)
             noise=torch.randn(lat.shape,generator=gen,device='cuda',dtype=lat.dtype)
-            timestep=torch.tensor([(i*7919) % pipe.scheduler.config.num_train_timesteps],device='cuda').long()
-            cached.append((row,pipe.scheduler.add_noise(lat,noise,timestep).cpu(),(noise-lat).cpu(),prompt.cpu(),timestep.cpu()))
+            if pipe.config.boundary_ratio is not None:
+                if pipe.transformer_2 is None: raise ValueError('Two-stage model has no low-noise transformer')
+                sigma=high_noise_sigma(i,total,pipe.config.boundary_ratio)
+                noisy,target,time=flow_inputs(lat,noise,sigma,pipe.scheduler.config.num_train_timesteps)
+                timestep=torch.tensor([time],device='cuda',dtype=torch.float32)
+            else:
+                timestep=torch.tensor([(i*7919) % pipe.scheduler.config.num_train_timesteps],device='cuda').long()
+                noisy=pipe.scheduler.add_noise(lat,noise,timestep); target=noise-lat
+            cached.append((row,noisy.cpu(),target.cpu(),prompt.cpu(),timestep.cpu()))
             pipe.vae.to('cpu'); pipe.text_encoder.to('cpu'); torch.cuda.empty_cache()
             print(f"[cache {label}] cached ({i + 1}/{total})", flush=True)
     pipe.vae.to('cpu'); pipe.text_encoder.to('cpu'); torch.cuda.empty_cache()
@@ -98,16 +130,30 @@ def masks(path:Path, scalar:float):
     return {k:torch.full_like(v,scalar) for k,v in data.items()}
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--method',choices=['lorahub','ties','dare_ties','ziplora','router','knots_ties','knots_dare_ties','cat_soup'],required=True); p.add_argument('--base-id',choices=tuple(BASES),default='wan22_1_3b'); p.add_argument('--adapter-root',type=Path,default=None,help='directory containing force/friction/restitution adapters; defaults to immutable independent experts'); p.add_argument('--validation-limit',type=int,default=24); p.add_argument('--knots-basis-ranks',type=int,nargs='+',default=(16,32,48),help='validation-only KnOTS shared-basis ranks'); p.add_argument('--knots-densities',type=float,nargs='+',default=(.25,.5,.75),help='validation-only KnOTS TIES densities'); p.add_argument('--output',type=Path,required=True); a=p.parse_args()
-    adapters=a.adapter_root or ROOT/'adapters'/a.base_id; rows=records(ROOT/'data/composition_v1/manifests/validation.jsonl',a.validation_limit)
+    p=argparse.ArgumentParser(); p.add_argument('--base-manifest',type=Path,default=ROOT/'runs/wan22_t2v_a14b/evaluation_v1_repaired_diagnostic/base_checkpoint_manifest.json'); p.add_argument('--method',choices=['task_arithmetic','lorahub','ties','dare_ties','ziplora','router','knots_ties','knots_dare_ties','cat_soup'],required=True); p.add_argument('--base-id',choices=tuple(BASES),default='wan22_1_3b'); p.add_argument('--adapter-root',type=Path,default=None,help='directory containing force/friction/restitution adapters; defaults to immutable independent experts'); p.add_argument('--validation-limit',type=int,default=24); p.add_argument('--knots-basis-ranks',type=int,nargs='+',default=(16,32,48),help='validation-only KnOTS shared-basis ranks'); p.add_argument('--knots-densities',type=float,nargs='+',default=(.25,.5,.75),help='validation-only KnOTS TIES densities'); p.add_argument('--output',type=Path,required=True); p.add_argument('--diverse-validation-manifest',type=Path,default=None); p.add_argument('--frames',type=int,default=97); a=p.parse_args()
+    if a.validation_limit < 1 or a.frames < 1 or (a.frames-1)%4: p.error('invalid validation limit or frame count')
+    if a.base_id == 'wan22_t2v_a14b' and a.output.exists() and any(a.output.iterdir()):
+        raise FileExistsError(f'Refusing to overwrite an existing A14B selection: {a.output}')
+    base_manifest_sha = None
+    if a.base_id == 'wan22_t2v_a14b':
+        if not a.base_manifest.is_file(): raise FileNotFoundError(f'Create A14B base checkpoint manifest: {a.base_manifest}')
+        verify_checkpoint_manifest(BASES[a.base_id], json.loads(a.base_manifest.read_text()))
+        base_manifest_sha = sha256(a.base_manifest)
+    adapters=a.adapter_root or ROOT/'adapters'/a.base_id
+    rows=diverse_validation_records(a.diverse_validation_manifest,a.validation_limit) if a.diverse_validation_manifest else records(ROOT/'data/composition_v1/manifests/validation.jsonl',a.validation_limit)
     print(f"[setup] base={a.base_id} method={a.method} validation_cases={len(rows)}", flush=True)
     pipe,prov=setup(adapters,a.base_id)
     print("[setup] pipeline and independent experts loaded", flush=True)
-    cached=cache_validation(pipe,rows)
+    cached=cache_validation(pipe,rows,a.frames)
     a.output.mkdir(parents=True,exist_ok=True)
     print(f"[setup] cache complete; writing candidates under {a.output}", flush=True)
-    meta={'method':a.method,'base_id':a.base_id,'selection_split':'validation','validation_case_count':len(rows),'provenance':prov}
-    if a.method=='lorahub':
+    meta={'method':a.method,'base_id':a.base_id,'selection_split':'validation','validation_case_count':len(rows),'validation_manifest':str(a.diverse_validation_manifest) if a.diverse_validation_manifest else 'composition_v1', 'validation_sample_ids':[r['sample_id'] for r in rows], 'frames':a.frames,'provenance':prov, 'base_manifest_sha256':base_manifest_sha, 'selection_objective': ('high_noise_flow_v1_seeded' if a.base_id == 'wan22_t2v_a14b' else 'legacy_scheduler'), 'scope': 'diagnostic; expert training objective remains unverified'}
+    if a.method=='task_arithmetic':
+        weights=l2_normalize({name:1.0 for name in EXPERTS})
+        meta['selected_weights']=weights
+        meta['weight_selection']='fixed equal L2-normalized weights; not tuned'
+        meta['validation_loss']=loss_for(pipe,cached,EXPERTS,weights,label='task_arithmetic')
+    elif a.method=='lorahub':
         def score(w): return loss_for(pipe,cached,EXPERTS,w)
         weights=lorahub_select(EXPERTS,score,a.output/'selected_weights.json',l1=.01,step=.5)
         meta['selected_weights']=weights
@@ -155,11 +201,17 @@ def main():
             vals=[]
             for row,noisy,target,prompt,t in cached:
                 names,_,weights=route({'force':row['force_band'],'friction':row['friction_band'],'restitution':row['restitution_band']},temp)
+                pipe.enable_lora()
                 pipe.set_adapters(names,adapter_weights=[weights[x] for x in names])
                 with torch.no_grad():
                     pred=pipe.transformer(hidden_states=noisy.to('cuda'),timestep=t.to('cuda'),encoder_hidden_states=prompt.to('cuda'),return_dict=False)[0]
                     vals.append(torch.nn.functional.mse_loss(pred.float(),target.to('cuda').float()).item())
             scored.append({'temperature':temp,'validation_loss':sum(vals)/len(vals)})
         meta['candidates']=scored; meta['selected']=min(scored,key=lambda x:x['validation_loss'])
+    if a.base_id == 'wan22_t2v_a14b':
+        meta['selection_code_sha256'] = sha256(Path(__file__))
+        final = a.output / ('fused_pair_force_friction' if a.method == 'ziplora' else 'fused_adapter')
+        if (final/'pytorch_lora_weights.safetensors').is_file(): meta['output_adapter_sha256'] = sha256(final/'pytorch_lora_weights.safetensors')
+        if (a.output/'selected_weights.json').is_file(): meta['selected_weights_sha256'] = sha256(a.output/'selected_weights.json')
     (a.output/'method_summary.json').write_text(json.dumps(meta,indent=2,default=str)+'\n')
 if __name__=='__main__': main()

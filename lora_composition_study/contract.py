@@ -55,6 +55,10 @@ def validate_adapter_set(adapter_paths: Mapping[str, Path], base_id: str) -> dic
     if base_id not in BASE_MODELS or not BASE_MODELS[base_id].is_dir():
         raise FileNotFoundError(f"Base {base_id} is unavailable: {BASE_MODELS.get(base_id)}")
     fps = {name: adapter_fingerprint(path) for name,path in adapter_paths.items()}
+    expected_base = sha256_path(BASE_MODELS[base_id] / 'model_index.json')
+    for name, fp in fps.items():
+        if fp['run'].get('base_id') != base_id or fp['run'].get('base_fingerprint') != expected_base:
+            raise ValueError(f'{name} does not match the requested base checkpoint')
     first = next(iter(fps.values()))
     for name, fp in fps.items():
         if fp["keys"] != first["keys"] or fp["shapes"] != first["shapes"]:
